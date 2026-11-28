@@ -55,8 +55,8 @@ the fast arm. They stay in `test-full`.
 
 The canonical pin is [`../specs/gnn-pin.json`](../../specs/gnn-pin.json) with schema
 `gnn-importer-pin/v1`. It pins
-`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.1.0`
-(`75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf`) and records SHA-256 digests for the
+`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.2.0`
+(`4a7cccce6d4d7cb483f00323ec5cdd79300f3464`) and records SHA-256 digests for the
 five parser files under `src/gnn/`. The pointer
 [`../.github/GNN.md`](../../.github/GNN.md) records exactly what the conformance
 job parses.
@@ -99,12 +99,9 @@ NumPy requirements differ. PDF rendering is an explicit local `--arm render`
 selection, not part of `all` or CI.
 
 Before provisioning the parser runtime, the workflow downloads the reviewed
-bootstrap and full v5.1.0 manifest from immutable producer resource commit
-`66d491f86895443cf588011cc6f40c37b8bae8fd`, verifies both source-owned SHA-256
-digests, and forwards their paths to `all`. That delivery revision is not a
-parser repin. Acquisition or digest failure stops the job before execution.
-The bootstrap's known strict-origin limitation and the separate producer
-qualification prerequisite are retained in [`gnn.md`](../reference/gnn.md).
+bootstrap and full v5.2.0 manifest from the versioned GNN release assets, verifies both source-owned SHA-256
+digests, and forwards their paths to `all`. Acquisition or digest failure
+stops the job before execution. See the [GNN resource contract](../reference/gnn.md).
 
 The workflow installs uv directly with
 `astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2` (`v10.3.3`,
