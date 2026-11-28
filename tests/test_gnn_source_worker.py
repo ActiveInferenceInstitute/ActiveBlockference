@@ -219,7 +219,7 @@ def test_pin_report_is_inspection_only(double):
     assert payload["bootstrap_sha256"] == worker.BOOTSTRAP_SHA256
     assert payload["pin"]["path"] == "specs/gnn-pin.json"
     assert payload["pin"]["commit"] == worker.PINNED_COMMIT
-    assert payload["pin"]["tag"] == "v5.1.0"
+    assert payload["pin"]["tag"] == "v5.2.0"
     assert payload["pin"]["spec_files"] == []
     assert set(payload["pin"]["parser_files"]) >= {"src/gnn/__init__.py"}
     assert payload["variables"] == {
