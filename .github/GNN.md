@@ -3,8 +3,8 @@
 `gnn conformance (pinned)` is the display name of job `gnn-conformance` in
 `.github/workflows/ci.yml`. It reads `specs/gnn-pin.json` (schema
 `gnn-importer-pin/v1`), which pins
-`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.1.0`
-(`75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf`) and records SHA-256 digests for
+`ActiveInferenceInstitute/Generalized_Notation_Notation` at `v5.2.0`
+(`4a7cccce6d4d7cb483f00323ec5cdd79300f3464`) and records SHA-256 digests for
 the five parser files under `src/gnn/`.
 
 The job selects the canonical release gate with `--arm all` and a separate
