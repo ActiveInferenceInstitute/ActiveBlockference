@@ -13,8 +13,8 @@ Python code and are checked against it.
   `B[next_state, previous_state, action]`, one-hot preference `C`, one-hot
   prior `D`, and a numeric uniform policy prior `E` over 25 length-two policies.
 * `specs/gnn-pin.json` — the pin record (schema `gnn-importer-pin/v1`):
-  upstream repository, tag `v5.1.0`, commit
-  `75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf`, recorded date, and SHA-256
+  upstream repository, tag `v5.2.0`, commit
+  `4a7cccce6d4d7cb483f00323ec5cdd79300f3464`, recorded date, and SHA-256
   digests of the parser files that validate the document.
 
 The document is generated from the implementation by
@@ -46,31 +46,24 @@ reader, or surviving `gnn_importer_report.py`/`gnn_parser_probe.py` entry point.
 Supply `GNN_BOOTSTRAP` and `GNN_SOURCE_MANIFEST` from independently reviewed
 producer artifacts. The source-owned expected SHA-256 values are:
 
-* bootstrap: `f638d4c01fe7de31e43d793e59bf382d0c3d1a82f365c59238334a2b40adfb37`;
-* full v5.1.0 manifest: `43b33c0b2b40386afa3f306fec4cc13bc1fd7c3b570fbf11d5008bad5c8e6b51`.
+* bootstrap: `e04e9114c860a622f26ee8d323ac44b77c6484f5a29bdc7654fb298a9b58c3b2`;
+* full v5.2.0 manifest: `74fe9edcefe7ef4c6fcdd56934bbcf5230bfef7eeab747836a0a016e64a8659b`.
 
 Do not derive expected identity from the target package or replace complete
 content/module ownership with a version string or the five parser digests.
-The hosted workflow acquires these two files from the published immutable
-[producer resource revision `66d491f`](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/tree/66d491f86895443cf588011cc6f40c37b8bae8fd/interop),
+The hosted workflow acquires these files from the [GNN v5.2.0 release](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/releases/tag/v5.2.0),
 checks both digests before use, and forwards their paths to the release gate.
-The full manifest is for v5.1.0, not the separately published v5.0.3 manifest;
-the resource revision does not change `specs/gnn-pin.json`.
+The complete manifest binds the same release commit as `specs/gnn-pin.json`.
 
-The frozen bootstrap has a known contextual origin-normalization defect: a
-non-GitHub URL can be misclassified as the canonical repository identity.
-Existing installed proof with the actual canonical HTTPS GitHub origin remains
-valid only in its recorded scope; source-artifact proof remains
-`vcs_verified=false`. Resource delivery does not repair or waive this defect.
-Adopting a strict-origin replacement requires the producer's completed native
-qualification and a newly published immutable resource identity. Do not adopt
-an unpublished private candidate or modify the historical artifact.
+The v5.2.0 bootstrap requires canonical GitHub Git origin for installed
+admission. Explicit source admission verifies package content and reports
+`vcs_verified=false`. Historical v5.1.0 receipts describe their original inputs.
 
 The cutover replaced the interim local reader. Until this change `specs/gnn-pin.json`
 pinned `v5.0.3` at `8f293d9ba810e6eda5c09842d9c7ed9ffa5f92c1`, a revision that
 predates `gnn.importers`, so `blockference.gnn.load_pin` rejected records outside
 `gnn-importer-pin/v1`, required tag `v5.0.3`, and required a full 40-hex commit.
-The pin now names `v5.1.0` at
+The shared reader first shipped in `v5.1.0` at
 `75c834bd8519dc7b5adc4d24f16bf393cfd1ecdf`, the first release that ships
 `src/gnn/importers.py`, and `load_pin` is deleted rather than reimplemented.
 `python -m gnn.importers` cannot run against the old revision, which is why the
@@ -81,7 +74,7 @@ adoption follows the pin and not the contract date.
 ```bash
 # Select existing independently reviewed resources and a prepared interpreter.
 export GNN_BOOTSTRAP=/reviewed/gnn_bootstrap.py
-export GNN_SOURCE_MANIFEST=/reviewed/v5.1.0-source-manifest.json
+export GNN_SOURCE_MANIFEST=/reviewed/v5.2.0-source-manifest.json
 export GNN_RUNTIME_PYTHON=/prepared/gnn/bin/python
 
 # Regenerate the document, or verify it is current (release gate)
