@@ -2,7 +2,7 @@
 
 Execute this file directly with the selected external interpreter and ``-I -B``.
 ``GNN_BOOTSTRAP`` selects the independently reviewed producer bootstrap;
-``GNN_SOURCE_MANIFEST`` selects its independently frozen complete v5.2.0 manifest.
+``GNN_SOURCE_MANIFEST`` selects its independently frozen complete v5.2.1 manifest.
 Their expected hashes are source-owned constants, never target-derived inputs.
 """
 
@@ -31,8 +31,8 @@ __all__ = [
 ]
 
 BOOTSTRAP_SHA256 = "e04e9114c860a622f26ee8d323ac44b77c6484f5a29bdc7654fb298a9b58c3b2"
-SOURCE_MANIFEST_SHA256 = "74fe9edcefe7ef4c6fcdd56934bbcf5230bfef7eeab747836a0a016e64a8659b"
-PINNED_COMMIT = "4a7cccce6d4d7cb483f00323ec5cdd79300f3464"
+SOURCE_MANIFEST_SHA256 = "bbe4899b6c89b89bdb1f2be13c1200cca896c3dec3daaeff908709996f52ff9a"
+PINNED_COMMIT = "c0becd6aa1bf55e5b865c2fb96ae121232f2c6ca"
 _BOOTSTRAP_NAME = "_blockference_reviewed_gnn_bootstrap"
 
 
@@ -77,10 +77,10 @@ def _read_pin(bootstrap: ModuleType, repo_root: Path) -> Any:
     pin = bootstrap.read_pin(path)
     if (
         pin.commit != PINNED_COMMIT
-        or pin.tag != "v5.2.0"
+        or pin.tag != "v5.2.1"
         or pin.repository != bootstrap.UPSTREAM_REPOSITORY
     ):
-        raise ValueError("source-pin-mismatch: consumer pin differs from the reviewed v5.2.0 input")
+        raise ValueError("source-pin-mismatch: consumer pin differs from the reviewed v5.2.1 input")
     return pin
 
 
@@ -232,7 +232,7 @@ def check_importer(
             payload = bootstrap.check_importer(
                 repo_root,
                 expected_commit=PINNED_COMMIT,
-                expected_tag="v5.2.0",
+                expected_tag="v5.2.1",
                 require_pointer=True,
                 pointer_workflow=workflow,
                 pointer_job=job,
