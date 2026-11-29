@@ -191,7 +191,9 @@ def test_pinned_parser_validates_the_committed_spec(tmp_path):
     assert payload["importer_check"]["qualified"] is True
     assert payload["importer_check"]["source_qualification"]["imports_verified"] is True
     assert payload["failures"] == []
-    assert payload["gnn_version"] == "5.1.0"
+    expected_tag = json.loads((ROOT / "specs" / "gnn-pin.json").read_text(encoding="utf-8"))["tag"]
+    assert payload["pin"]["tag"] == expected_tag
+    assert payload["gnn_version"] == expected_tag.removeprefix("v")
     assert payload["orientation"] == ["canonical"]
     assert payload["consistency_score"] == 1.0
 

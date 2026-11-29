@@ -88,7 +88,7 @@ def _consumer(root):
     pointer = root / ".github" / "GNN.md"
     pointer.parent.mkdir()
     pointer.write_text(
-        f"specs/gnn-pin.json v5.2.1 {PINNED_COMMIT} ci.yml gnn-conformance\n",
+        f"specs/gnn-pin.json v5.3.0 {PINNED_COMMIT} ci.yml gnn-conformance\n",
         encoding="utf-8",
     )
     return spec
