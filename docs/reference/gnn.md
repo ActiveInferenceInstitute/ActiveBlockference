@@ -13,8 +13,8 @@ Python code and are checked against it.
   `B[next_state, previous_state, action]`, one-hot preference `C`, one-hot
   prior `D`, and a numeric uniform policy prior `E` over 25 length-two policies.
 * `specs/gnn-pin.json` — the pin record (schema `gnn-importer-pin/v1`):
-  upstream repository, tag `v5.3.0`, commit
-  `8db7dab691a9707854f7aa9622b3e2c269383332`, recorded date, and SHA-256
+  upstream repository, tag `v5.4.0`, commit
+  `e2bba8ae2bb5c656558a59cfa5927229f3f4e436`, recorded date, and SHA-256
   digests of the parser files that validate the document.
 
 The document is generated from the implementation by
@@ -47,15 +47,15 @@ Supply `GNN_BOOTSTRAP` and `GNN_SOURCE_MANIFEST` from independently reviewed
 producer artifacts. The source-owned expected SHA-256 values are:
 
 * bootstrap: `e04e9114c860a622f26ee8d323ac44b77c6484f5a29bdc7654fb298a9b58c3b2`;
-* full v5.3.0 manifest: `d988e5828d013dcb29b38abacca62e3a15228d4fcb259fda92d82db4b0e34f37`.
+* full v5.4.0 manifest: `aa843ab98c383d08788c7372bc5fc50131c32d2ba58964154ace656489eee193`.
 
 Do not derive expected identity from the target package or replace complete
 content/module ownership with a version string or the five parser digests.
-The hosted workflow acquires these files from the [GNN v5.3.0 release](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/releases/tag/v5.3.0),
+The hosted workflow acquires these files from the [GNN v5.4.0 release](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/releases/tag/v5.4.0),
 checks both digests before use, and forwards their paths to the release gate.
 The complete manifest binds the same release commit as `specs/gnn-pin.json`.
 
-The v5.3.0 bootstrap requires canonical GitHub Git origin for installed
+The v5.4.0 bootstrap requires canonical GitHub Git origin for installed
 admission. Explicit source admission verifies package content and reports
 `vcs_verified=false`. Historical v5.1.0 receipts describe their original inputs.
 
@@ -74,7 +74,7 @@ adoption follows the pin and not the contract date.
 ```bash
 # Select existing independently reviewed resources and a prepared interpreter.
 export GNN_BOOTSTRAP=/reviewed/gnn_bootstrap.py
-export GNN_SOURCE_MANIFEST=/reviewed/v5.3.0-source-manifest.json
+export GNN_SOURCE_MANIFEST=/reviewed/v5.4.0-source-manifest.json
 export GNN_RUNTIME_PYTHON=/prepared/gnn/bin/python
 
 # Regenerate the document, or verify it is current (release gate)

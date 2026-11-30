@@ -86,20 +86,20 @@ jobs:
         run: |
           set -euo pipefail
           # Versioned release resources are verified by the two approved digests below.
-          BASE="https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/854c4d8831c69bcf7be03c62bc3454c9f7be3147"
+          BASE="https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/e0ea668cb11c2d941675c24f2c91a91368258901"
           RESOURCES="$RUNNER_TEMP/gnn-resources"
           mkdir -p "$RESOURCES"
           curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 \
             "$BASE/gnn_bootstrap.py" --output "$RESOURCES/gnn_bootstrap.py"
           curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 \
-            "$BASE/v5.3.0-source-manifest.json" --output "$RESOURCES/v5.3.0-source-manifest.json"
+            "$BASE/v5.4.0-source-manifest.json" --output "$RESOURCES/v5.4.0-source-manifest.json"
           (
             cd "$RESOURCES"
             echo "e04e9114c860a622f26ee8d323ac44b77c6484f5a29bdc7654fb298a9b58c3b2  gnn_bootstrap.py" | sha256sum --check --strict
-            echo "d988e5828d013dcb29b38abacca62e3a15228d4fcb259fda92d82db4b0e34f37  v5.3.0-source-manifest.json" | sha256sum --check --strict
+            echo "aa843ab98c383d08788c7372bc5fc50131c32d2ba58964154ace656489eee193  v5.4.0-source-manifest.json" | sha256sum --check --strict
           )
           echo "bootstrap=$RESOURCES/gnn_bootstrap.py" >> "$GITHUB_OUTPUT"
-          echo "manifest=$RESOURCES/v5.3.0-source-manifest.json" >> "$GITHUB_OUTPUT"
+          echo "manifest=$RESOURCES/v5.4.0-source-manifest.json" >> "$GITHUB_OUTPUT"
 
       - name: Provision the pinned GNN parser runtime
         id: runtime
