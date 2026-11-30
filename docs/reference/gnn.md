@@ -24,10 +24,10 @@ not build.
 
 Exported `E`, `pi`, and `G` have complete-policy cardinality; `B` retains
 action cardinality. Runtime `ActiveGridference.E` remains the ordered action
-labels. Three actions at horizon two produce nine policies. Float text keeps
-round-trip precision, and a singleton vector remains a tuple rather than a
-scalar. The pinned parser canonicalizes source `pi` to `π`; parsed-payload
-dimension checks use `π`.
+labels. The canonical fixture has five actions and a planning horizon of two,
+yielding 25 complete policies. Float text keeps round-trip precision, and a
+singleton vector remains a tuple rather than a scalar. The pinned parser
+canonicalizes source `pi` to `π`; parsed-payload dimension checks use `π`.
 
 ## Shared producer admission
 
