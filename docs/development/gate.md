@@ -43,7 +43,7 @@ measurements.
 | `gnn` | `scripts/export_gnn_spec.py --check`, then `scripts/validate_gnn_spec.py --verify-tag-remote`, which owns both guarded deep conformance and the shared syntax/pointer/workflow/job check; remote tag verification needs network | yes |
 | `smoke` | pipeline, validation, and standalone `run` JSON smoke checks in a temporary directory | yes |
 | `package` | invocation-owned `uv build --wheel --out-dir`, locked dependency constraints, and an isolated installed-wheel import outside the source tree | yes |
-| `render` | `scripts/build_manuscript.py --render pdf` (Pandoc + XeLaTeX) | no |
+| `render` | `scripts/build_manuscript.py --render pdf` (Pandoc uses XeLaTeX when available and pdfLaTeX otherwise) | no |
 
 `--arm` is repeatable and arms always run in the canonical order above. `fast`
 is the default because it is the selection used while editing; `all` is the

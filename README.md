@@ -35,9 +35,9 @@ arms and CI mapping, and [`docs/reference/gnn.md`](docs/reference/gnn.md) explai
 The CLI has three explicit commands:
 
 ```bash
-blockference run --config configs/example.yml
-blockference pipeline --config configs/example.yml --output-root output
-blockference validation --run-dir output/gridworld_example
+uv run blockference run --config configs/example.yml --output output/gridworld_example-standalone.csv
+uv run blockference pipeline --config configs/example.yml --output-root output
+uv run blockference validation --run-dir output/gridworld_example
 ```
 
 The pipeline emits `config.yml`, CSV trajectory and per-step diagnostics, JSON
