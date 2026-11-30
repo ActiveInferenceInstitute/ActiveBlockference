@@ -24,7 +24,7 @@ The grid-world model is declared in `specs/gridworld_3x3.gnn.md` (Generalized
 Notation Notation) and generated from the implementation by
 `blockference.gnn.render_spec`; `uv run python scripts/export_gnn_spec.py
 --check` fails when the committed document drifts. The upstream parser is
-pinned in `specs/gnn-pin.json` (GNN v5.3.0, commit `8db7dab69`).
+pinned in `specs/gnn-pin.json` (GNN v5.4.0, commit `e2bba8ae2`).
 `scripts/validate_gnn_spec.py` owns both deep conformance and the shared
 pin/pointer/workflow/job check through `blockference/gnn_source.py`.
 Require the selected separate interpreter plus independently reviewed
