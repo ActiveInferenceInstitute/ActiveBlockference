@@ -688,6 +688,7 @@ def render_manuscript(compiled: Path, fmt: str, output: Path | None = None) -> P
         raise FileNotFoundError("pandoc is required to render the manuscript")
     target = output or RENDER_TARGETS[fmt]
     target.parent.mkdir(parents=True, exist_ok=True)
+    metadata_path = compiled.parent / "config.yaml"
     command = [
         pandoc,
         str(compiled),
@@ -698,17 +699,23 @@ def render_manuscript(compiled: Path, fmt: str, output: Path | None = None) -> P
         "--bibliography",
         str(compiled.parent / "references.bib"),
         "--metadata-file",
-        str(compiled.parent / "config.yaml"),
+        str(metadata_path),
         "--resource-path",
         str(compiled.parent),
         "-o",
         str(target),
     ]
     if fmt == "pdf":
+        metadata = yaml.safe_load(metadata_path.read_text(encoding="utf-8"))
+        paper = metadata.get("paper") if isinstance(metadata, dict) else None
+        title = paper.get("title") if isinstance(paper, dict) else None
+        if not isinstance(title, str) or not title.strip():
+            raise ValueError("manuscript config must declare a nonempty paper.title")
         engine = shutil.which("xelatex") or shutil.which("pdflatex")
         if engine is None:
             raise FileNotFoundError("XeLaTeX or pdfLaTeX is required to render the PDF")
-        command += ["--pdf-engine", engine]
+        # Pandoc uses title-meta for PDF metadata without emitting a title page.
+        command += ["--metadata", f"title-meta={title.strip()}", "--pdf-engine", engine]
     print("$", " ".join(command), flush=True)
     subprocess.run(command, cwd=REPO_ROOT, check=True)
     if not target.is_file() or target.stat().st_size == 0:
