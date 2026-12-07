@@ -20,7 +20,6 @@ contributions from researchers, engineers, and AI agents alike.
 ```bash
 git clone https://github.com/<you>/ActiveBlockference.git
 cd ActiveBlockference
-uv venv --python 3.11
 uv sync --locked --extra dev
 uv run python scripts/release_check.py --arm test
 ```
