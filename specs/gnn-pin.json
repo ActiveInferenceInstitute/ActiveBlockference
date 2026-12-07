@@ -1,14 +1,14 @@
 {
   "schema": "gnn-importer-pin/v1",
   "repository": "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation",
-  "tag": "v5.4.0",
-  "commit": "e2bba8ae2bb5c656558a59cfa5927229f3f4e436",
-  "recorded": "2026-11-30",
+  "tag": "v6.0.0",
+  "commit": "574a43ed25670d52e1e6c0a8418ab25cb2f47041",
+  "recorded": "2026-12-06",
   "parser_files": {
-    "src/gnn/__init__.py": "6bae18299587e39291bfee0770ac3428174b08533d12ad3b58d3c8058afb3209",
+    "src/gnn/__init__.py": "cb4235c063fa29d7c14416a85ce74d7e297e3bbbb09ee72226b07192fec909fd",
     "src/gnn/parsers/__init__.py": "a08df88ecf239a094254f7dc4ef0ea57aff697075f777a3993702ca8d45803ea",
-    "src/gnn/parsers/common.py": "7057229976a92a6bdea95c292f75508a9d17840934e2c1efda90073100f08a4b",
-    "src/gnn/parsers/markdown_parser.py": "ebb93339e4164db882bc6a0d4184ba4de53180d9dadada694be3924858dca496",
-    "src/gnn/parsers/markdown_parser_parameter.py": "6451df09a48911c19c562df6a253c263bded17964b345d684b2c2a056d86c18f"
+    "src/gnn/parsers/common.py": "e63b6bded91b0c296aba183b45708aa60bcd369b9132c75fcee229707b1ef91d",
+    "src/gnn/parsers/markdown_parser.py": "f17b80e5dc3033590f4c808484a286484b81fb291d5cd2f4bac18158545b4942",
+    "src/gnn/parsers/markdown_parser_parameter.py": "4d2118a7c65b4dcff094f2db47f9724f525009f20ee665e626c5c837d1ea4fa9"
   }
 }
