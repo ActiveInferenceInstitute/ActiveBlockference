@@ -119,8 +119,8 @@ The grid-world generative model is declared in
 [Generalized Notation Notation](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation)
 (GNN). The document is generated from the implementation and validated against
 the upstream parser pinned in [`specs/gnn-pin.json`](specs/gnn-pin.json)
-(schema `gnn-importer-pin/v1`, GNN v5.4.0, commit
-`e2bba8ae2bb5c656558a59cfa5927229f3f4e436`): the estate's shared reader
+(schema `gnn-importer-pin/v1`, GNN v6.0.0, commit
+`574a43ed25670d52e1e6c0a8418ab25cb2f47041`): the estate's shared reader
 owns pin/pointer validation inside a fully admitted external worker. The
 validator reads declared parameters back, builds the runtime model, and
 requires exact matrices and policy cardinalities. Source execution,

@@ -3,7 +3,7 @@
 The canonical pin is read by the independently hash-checked producer bootstrap
 in the selected external interpreter. No target ``gnn`` code runs to discover
 its expected identity. ``GNN_BOOTSTRAP`` and ``GNN_SOURCE_MANIFEST`` select the
-reviewed bootstrap and independently frozen complete v5.4.0 package manifest.
+reviewed bootstrap and independently frozen complete v6.0.0 package manifest.
 
 A selected checkout is materialized with ``git archive`` at the exact pin, or
 explicitly admitted as a source artifact when no Git metadata exists. Installed

@@ -106,9 +106,9 @@ def test_workflow_delivers_reviewed_resources_before_release():
     release = next(step for step in steps if "--arm all" in step.get("run", ""))
     assert steps.index(resources) < steps.index(release)
     script = resources["run"]
-    assert "https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/e0ea668cb11c2d941675c24f2c91a91368258901" in script
+    assert "https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/e9fc507386259a6d04f45ae0e1e5991d0b0cec28" in script
     assert f"{BOOTSTRAP_SHA256}  gnn_bootstrap.py" in script
-    assert f"{SOURCE_MANIFEST_SHA256}  v5.4.0-source-manifest.json" in script
+    assert f"{SOURCE_MANIFEST_SHA256}  v6.0.0-source-manifest.json" in script
     assert script.count("sha256sum --check --strict") == 2
     assert script.index("sha256sum --check --strict") < script.index('>> "$GITHUB_OUTPUT"')
     assert release["env"]["GNN_BOOTSTRAP"] == "${{ steps.resources.outputs.bootstrap }}"
