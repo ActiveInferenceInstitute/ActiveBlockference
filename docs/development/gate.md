@@ -11,7 +11,9 @@ uv run python scripts/release_check.py --arm all --gnn-runtime /path/to/gnn-runt
 uv run python scripts/release_check.py --list       # arms and their commands
 ```
 
-Run `uv sync --locked --extra dev` before the gate. Its child commands set
+Run `uv sync --locked --extra dev` before the gate (the committed `.python-version` selects
+Python 3.11, the CI interpreter and the mypy floor, so uv does not pick a newer
+interpreter that lacks binary wheels for the locked scientific stack). Its child commands set
 `UV_NO_SYNC=1` to reuse that prepared project environment instead of repeating
 dependency synchronization.
 Release selections also require the independently reviewed `GNN_BOOTSTRAP`
@@ -104,7 +106,7 @@ digests, and forwards their paths to `all`. Acquisition or digest failure
 stops the job before execution. See the [GNN resource contract](../reference/gnn.md).
 
 The workflow installs uv directly with
-`astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2` (`v10.3.3`,
+`astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d` (`v10.4.0`,
 pinned by commit because setup-uv publishes no floating `v10` tag). It does not
 use the Institute composite action
 `ActiveInferenceInstitute/.github/.github/actions/setup-python-uv@7159e67315330aac8e414aebae0ad1e999a41448`;
