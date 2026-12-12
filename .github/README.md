@@ -78,7 +78,7 @@ The GitHub Actions workflow runs on pushes and pull requests targeting
 `main`, using the committed `uv.lock` on Python 3.11 and 3.12. CI calls the
 arms of the canonical gate in [`scripts/release_check.py`](../scripts/release_check.py):
 
-* the `test` matrix contains only Python 3.11 and runs `--arm test-full`;
+* the `test` matrix contains only Python 3.11 and runs `--arm test-full` and `--arm package`;
 * the Python 3.12 `gnn-conformance` job (display name
   `gnn conformance (pinned)`) runs `--arm all` with `GNN_RUNTIME_PYTHON` set to a
   separate pinned runtime provisioned from `specs/gnn-pin.json`.
@@ -88,7 +88,7 @@ arms of the canonical gate in [`scripts/release_check.py`](../scripts/release_ch
 
 The arms cover Ruff linting, repository-wide Markdown link/anchor validation,
 mypy, the test suite, notebook hygiene and execution, real pipeline and CLI
-smoke checks, manuscript validation/build drift, and a wheel import smoke.
+smoke checks, manuscript validation/build drift, and a runtime-only wheel run with artifact validation.
 The full test suite therefore runs on both Python versions without a separate
 `gate` job. PDF rendering remains an explicit local `--arm render` selection.
 [`docs/development/gate.md`](../docs/development/gate.md) defines the arms, runtime-aware local

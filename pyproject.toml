@@ -32,6 +32,8 @@ classifiers = [
 dependencies = [
     "cadCAD>=0.4.28",
     "radcad>=0.12",
+    # radCAD 0.14 imports Protocol from this package but omits it from its metadata.
+    "typing-extensions>=4.0",
     # Preserve the simulation backend's compatible range; uv.lock selects the
     # concrete version used by the project environment.
     "numpy>=1.25,<2.2.7",

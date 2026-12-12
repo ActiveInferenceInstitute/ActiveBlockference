@@ -26,7 +26,9 @@ prepared interpreter and reviewed bootstrap/full manifest per
 The gate reuses the already-synced locked project environment by setting
 `UV_NO_SYNC=1` for its commands. Its package check builds into an invocation-owned
 directory, requires exactly one fresh regular wheel, constrains dependencies
-with locked `uv export`, and imports outside the source checkout. Repository
+with locked `uv export`, and runs the installed wheel outside the checkout.
+The runtime-only environment must import GridWorld, execute the radCAD smoke
+pipeline, and validate the resulting artifacts. Repository
 `dist` is neither installed from nor cleaned. PDF rendering remains an explicit local
 `--arm render` selection of `build_manuscript.py --render pdf`; it is not part
 of `all` or CI.
