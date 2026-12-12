@@ -159,7 +159,7 @@ def test_package_smoke_installs_only_its_own_fresh_bytes_across_invocations(tmp_
     stale.parent.mkdir()
     stale.write_bytes(b"do not install or delete")
     monkeypatch.setattr(gate, "ROOT", tmp_path)
-    directories, installed = [], []
+    directories, installed, checked = [], [], []
 
     def run(command, **_kwargs):
         if command[:2] == ["uv", "build"]:
@@ -174,16 +174,41 @@ def test_package_smoke_installs_only_its_own_fresh_bytes_across_invocations(tmp_
             wheel = Path(command[-1])
             assert wheel.parent == directories[-1]
             installed.append(wheel.read_bytes())
+        elif command[1:4] == ["-I", "-m", "blockference"]:
+            workdir = directories[-1].parent
+            assert Path(command[0]).parent.parent == workdir / "venv"
+            assert _kwargs == {"cwd": workdir, "capture": True}
+            if command[4] == "pipeline":
+                assert Path(command[6]) == tmp_path / "configs/smoke.yml"
+                assert Path(command[8]) == workdir / "output"
+                assert command[-2:] == ["--run-name", "gate_smoke"]
+            else:
+                assert command[4:6] == ["validation", "--run-dir"]
+                assert Path(command[6]) == workdir / "output/gate_smoke"
+            checked.append(command[4])
+            return subprocess.CompletedProcess(command, 0, stdout='{"ok":true}', stderr="")
         return subprocess.CompletedProcess(command, 0, stdout="", stderr="")
 
     monkeypatch.setattr(gate, "_run", run)
     gate._package_smoke()
     gate._package_smoke()
     assert installed == [b"fresh wheel bytes", b"fresh wheel bytes"]
+    assert checked == ["pipeline", "validation"] * 2
     assert directories[0] != directories[1]
     assert all(not path.exists() for path in directories)
     assert stale.read_bytes() == b"do not install or delete"
     assert list(stale.parent.iterdir()) == [stale]
+
+
+@pytest.mark.parametrize("verdict", ["", "not json", '{"ok":false}', '{"ok":1}'])
+def test_wheel_smoke_rejects_invalid_verdict_even_on_zero_exit(tmp_path, monkeypatch, verdict):
+    def run(command, *, cwd, capture):
+        assert cwd == tmp_path and capture
+        return subprocess.CompletedProcess(command, 0, stdout=verdict, stderr="")
+
+    monkeypatch.setattr(gate, "_run", run)
+    with pytest.raises(ValueError, match="JSON"):
+        gate._assert_json(["installed-python", "-I", "-m", "blockference"], cwd=tmp_path)
 
 
 def test_failed_build_never_installs_a_stale_wheel(tmp_path, monkeypatch):

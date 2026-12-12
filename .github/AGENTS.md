@@ -2,7 +2,7 @@
 
 The workflow installs `uv.lock`, then calls the arms of
 `scripts/release_check.py` instead of repeating commands. The `test` matrix
-contains only Python 3.11 and runs `--arm test-full`. The `gnn-conformance` job
+contains only Python 3.11 and runs `--arm test-full` and `--arm package`. The `gnn-conformance` job
 (display name `gnn conformance (pinned)`) runs `--arm all`
 on Python 3.12 with `GNN_RUNTIME_PYTHON` set to the separate runtime provisioned from `specs/gnn-pin.json`.
 There is no separate `gate` job. The `gnn` arm checks exporter drift, then
