@@ -44,7 +44,7 @@ measurements.
 | `manuscript` | `scripts/manuscript_variables.py --check`, `scripts/validate_manuscript.py`, `scripts/build_manuscript.py`, `scripts/build_manuscript.py --check`; `gnn_*` metadata comes from checked producer inspection, not a qualification verdict | yes |
 | `gnn` | `scripts/export_gnn_spec.py --check`, then `scripts/validate_gnn_spec.py --verify-tag-remote`, which owns both guarded deep conformance and the shared syntax/pointer/workflow/job check; remote tag verification needs network | yes |
 | `smoke` | pipeline, validation, and standalone `run` JSON smoke checks in a temporary directory | yes |
-| `package` | invocation-owned `uv build --wheel --out-dir`, locked dependency constraints, and an isolated installed-wheel import outside the source tree | yes |
+| `package` | invocation-owned `uv build --wheel --out-dir`, locked dependency constraints, and isolated import, radCAD pipeline, and artifact validation outside the source tree | yes |
 | `render` | `scripts/build_manuscript.py --render pdf` (Pandoc uses XeLaTeX when available and pdfLaTeX otherwise) | no |
 
 `--arm` is repeatable and arms always run in the canonical order above. `fast`
@@ -82,7 +82,10 @@ or failed revalidation fails the arm and therefore `all`, never silently skips.
 
 The package arm accepts exactly one fresh regular, non-symlink wheel from its
 own build directory. It neither installs nor deletes stale repository `dist`
-contents. Protocol unit controls are not an actual build/install smoke.
+contents. The fresh environment installs the wheel without extras. Its Python
+runs in isolated mode outside the checkout, imports GridWorld, then runs
+`configs/smoke.yml` through radCAD and validates the saved run. Both commands
+must exit successfully and return a passing JSON verdict.
 
 ## GitHub Actions
 
@@ -90,7 +93,7 @@ contents. Protocol unit controls are not an actual build/install smoke.
 
 | Job | Arms |
 | --- | --- |
-| `test` (matrix: Python 3.11 only) | `--arm test-full` |
+| `test` (matrix: Python 3.11 only) | `--arm test-full` and `--arm package` |
 | `gnn-conformance` (Python 3.12; display name `gnn conformance (pinned)`) | `--arm all`, with the provisioned `GNN_RUNTIME_PYTHON` and checksum-verified `GNN_BOOTSTRAP` / `GNN_SOURCE_MANIFEST` |
 
 The full suite therefore runs on both supported CI Python versions. The

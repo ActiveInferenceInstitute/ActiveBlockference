@@ -128,3 +128,13 @@ def test_failed_captured_command_keeps_real_diagnostics_and_exit(tmp_path, capsy
     captured = capsys.readouterr()
     assert "real failure detail" in captured.out
     assert "real stderr detail" in captured.err
+
+
+def test_python_floor_runs_the_runtime_only_wheel_gate():
+    workflow = yaml.safe_load((ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8"))
+    job = workflow["jobs"]["test"]
+    assert "3.11" in job["strategy"]["matrix"]["python-version"]
+    assert any(
+        step.get("run") == "uv run python scripts/release_check.py --arm package"
+        for step in job["steps"]
+    )

@@ -16,7 +16,7 @@ Arms:
 * ``gnn`` -- the shared ``gnn.importers`` pin check, specification drift, and
   pinned-parser conformance.
 * ``smoke`` -- pipeline, validation, and standalone ``run`` JSON smoke checks.
-* ``package`` -- wheel build and clean virtualenv import.
+* ``package`` -- wheel build, isolated import, radCAD pipeline, and artifact validation.
 * ``render`` -- render the manuscript to PDF (needs Pandoc and XeLaTeX).
 * ``fast`` -- ``lint``, ``types``, ``test``, ``docs``.
 * ``all`` -- every release arm (``test`` and ``render`` are excluded).
@@ -77,7 +77,7 @@ ARM_HELP = {
     "manuscript": "manuscript variables, validation, build, and drift check",
     "gnn": "GNN pin/pointer check, specification drift, and pinned-parser conformance",
     "smoke": "pipeline, validation, and run JSON smoke checks",
-    "package": "wheel build and clean virtualenv import",
+    "package": "wheel build, isolated import, radCAD pipeline, and artifact validation",
     "render": "manuscript PDF render (Pandoc + XeLaTeX)",
 }
 
@@ -134,10 +134,10 @@ def _changed_paths() -> set[str]:
 
 
 
-def _assert_json(command: list[str]) -> None:
+def _assert_json(command: list[str], *, cwd: Path = ROOT) -> None:
     """Run one command whose last output line must be a passing JSON verdict."""
 
-    result = _run(command, capture=True)
+    result = _run(command, cwd=cwd, capture=True)
     lines = [line for line in result.stdout.splitlines() if line.strip()]
     if not lines:
         raise ValueError(f"command emitted no JSON: {' '.join(command)}")
@@ -147,6 +147,25 @@ def _assert_json(command: list[str]) -> None:
         raise ValueError(f"command did not end in JSON: {lines[-1]!r}") from exc
     if not isinstance(payload, dict) or payload.get("ok") is not True:
         raise ValueError(f"command returned a non-passing JSON verdict: {payload!r}")
+
+
+def _pipeline_smoke(cli: list[str], config: Path, workdir: Path) -> list[list[str]]:
+    """Exercise the same radCAD run and persisted artifacts from source and wheel."""
+
+    output_root = workdir / "output"
+    return [
+        [
+            *cli,
+            "pipeline",
+            "--config",
+            str(config),
+            "--output-root",
+            str(output_root),
+            "--run-name",
+            "gate_smoke",
+        ],
+        [*cli, "validation", "--run-dir", str(output_root / "gate_smoke")],
+    ]
 
 
 def _plan(
@@ -200,21 +219,9 @@ def _plan(
         commands.append(validator)
         return commands
     if arm == "smoke":
-        output_root = workdir / "output"
+        cli = ["uv", "run", "blockference"]
         return [
-            [
-                "uv",
-                "run",
-                "blockference",
-                "pipeline",
-                "--config",
-                "configs/smoke.yml",
-                "--output-root",
-                str(output_root),
-                "--run-name",
-                "gate_smoke",
-            ],
-            ["uv", "run", "blockference", "validation", "--run-dir", str(output_root / "gate_smoke")],
+            *_pipeline_smoke(cli, Path("configs/smoke.yml"), workdir),
             [
                 "uv",
                 "run",
@@ -234,7 +241,7 @@ def _plan(
 
 
 def _package_smoke() -> list[list[str]]:
-    """Build a wheel and import it from a clean temporary virtualenv."""
+    """Build and exercise the wheel with only its declared runtime dependencies."""
 
     commands: list[list[str]] = []
     with tempfile.TemporaryDirectory(prefix="activeblockference-package-") as directory:
@@ -275,6 +282,10 @@ def _package_smoke() -> list[list[str]]:
             ]
         )
         _run(commands[-1], cwd=Path(directory))
+        cli = [str(python), "-I", "-m", "blockference"]
+        for command in _pipeline_smoke(cli, ROOT / "configs/smoke.yml", Path(directory)):
+            commands.append(command)
+            _assert_json(command, cwd=Path(directory))
     return commands
 
 
