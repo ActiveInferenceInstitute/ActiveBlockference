@@ -104,9 +104,11 @@ NumPy requirements differ. PDF rendering is an explicit local `--arm render`
 selection, not part of `all` or CI.
 
 Before provisioning the parser runtime, the workflow downloads the reviewed
-bootstrap and full v6.0.0 manifest from the versioned GNN release assets, verifies both source-owned SHA-256
-digests, and forwards their paths to `all`. Acquisition or digest failure
-stops the job before execution. See the [GNN resource contract](../reference/gnn.md).
+bootstrap and full v6.0.0 manifest from the immutable GNN producer resource
+commit, verifies both source-owned SHA-256 digests, and forwards their paths
+to `all`. Acquisition or digest failure stops the job before execution. Follow
+the [GNN resource instructions](../reference/gnn.md#shared-producer-admission)
+to prepare the same files for a local run.
 
 The workflow installs uv directly with
 `astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d` (`v10.4.0`,
