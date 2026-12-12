@@ -43,16 +43,27 @@ revalidation. The project validator owns these separate guarded lifetimes.
 There is no direct unchecked `-m gnn.importers` gate command, copied local pin
 reader, or surviving `gnn_importer_report.py`/`gnn_parser_probe.py` entry point.
 
-Supply `GNN_BOOTSTRAP` and `GNN_SOURCE_MANIFEST` from independently reviewed
-producer artifacts. The source-owned expected SHA-256 values are:
+Supply `GNN_BOOTSTRAP` and `GNN_SOURCE_MANIFEST` from the immutable producer
+resource commit used by [the workflow](../../.github/workflows/ci.yml). Download
+these files while connected, then verify their SHA-256 values before using
+them in the gate.
 
-* bootstrap: `e04e9114c860a622f26ee8d323ac44b77c6484f5a29bdc7654fb298a9b58c3b2`;
-* full v6.0.0 manifest: `2913aceadb5d3396b718cef1f4185bd9e0eff4fd85c141167a4ec3cfbc1e5d03`.
+* [`gnn_bootstrap.py`](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/e9fc507386259a6d04f45ae0e1e5991d0b0cec28/gnn_bootstrap.py)
+  must have SHA-256 `e04e9114c860a622f26ee8d323ac44b77c6484f5a29bdc7654fb298a9b58c3b2`.
+* [`v6.0.0-source-manifest.json`](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/e9fc507386259a6d04f45ae0e1e5991d0b0cec28/v6.0.0-source-manifest.json)
+  must have SHA-256 `2913aceadb5d3396b718cef1f4185bd9e0eff4fd85c141167a4ec3cfbc1e5d03`.
+
+From the download directory, run the same digest check as the workflow.
+
+```bash
+sha256sum --check <<'SHA256SUMS'
+e04e9114c860a622f26ee8d323ac44b77c6484f5a29bdc7654fb298a9b58c3b2  gnn_bootstrap.py
+2913aceadb5d3396b718cef1f4185bd9e0eff4fd85c141167a4ec3cfbc1e5d03  v6.0.0-source-manifest.json
+SHA256SUMS
+```
 
 Do not derive expected identity from the target package or replace complete
 content/module ownership with a version string or the five parser digests.
-The hosted workflow acquires these files from the [GNN v6.0.0 release](https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation/releases/tag/v6.0.0),
-checks both digests before use, and forwards their paths to the release gate.
 The complete manifest binds the same release commit as `specs/gnn-pin.json`.
 
 The v6.0.0 bootstrap requires canonical GitHub Git origin for installed
