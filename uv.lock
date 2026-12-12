@@ -46,6 +46,7 @@ dependencies = [
     { name = "radcad" },
     { name = "scikit-learn" },
     { name = "seaborn" },
+    { name = "typing-extensions" },
 ]
 
 [package.optional-dependencies]
@@ -92,6 +93,7 @@ requires-dist = [
     { name = "ruff", marker = "extra == 'dev'" },
     { name = "scikit-learn", specifier = ">=1.3" },
     { name = "seaborn", specifier = ">=0.12" },
+    { name = "typing-extensions", specifier = ">=4.0" },
 ]
 provides-extras = ["dev", "docs", "pymdp", "research"]
 

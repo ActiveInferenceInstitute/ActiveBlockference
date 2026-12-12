@@ -44,6 +44,9 @@ jobs:
       - name: Full test arm (coverage floor)
         run: uv run python scripts/release_check.py --arm test-full
 
+      - name: Run the installed wheel with runtime dependencies only
+        run: uv run python scripts/release_check.py --arm package
+
       - name: Upload coverage
         if: matrix.python-version == '3.11'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

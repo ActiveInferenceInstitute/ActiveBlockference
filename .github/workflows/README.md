@@ -5,7 +5,7 @@ release gate in two jobs:
 
 | Job key | Python | Selection |
 | --- | --- | --- |
-| `test` | matrix: 3.11 only | `--arm test-full` |
+| `test` | matrix: 3.11 only | `--arm test-full` and `--arm package` |
 | `gnn-conformance` | 3.12 | `--arm all` with `GNN_RUNTIME_PYTHON` set to the provisioned runtime |
 
 The second job retains the display name `gnn conformance (pinned)` and installs
