@@ -1,5 +1,7 @@
 # ActiveBlockference manuscript
 
+**[Daniel Ari Friedman](https://orcid.org/0000-0001-6232-9096)** · Active Inference Institute
+
 This directory is the publication source for ActiveBlockference. It follows
 the ordered manuscript convention used by the Institute template code project:
 

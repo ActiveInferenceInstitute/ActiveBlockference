@@ -31,3 +31,28 @@ def test_plates_are_five_pages_and_leave_no_open_figures(tmp_path):
     assert before == plt.get_fignums()
     with pytest.raises(ValueError):
         render_front(tmp_path / "bad.png")
+
+
+def test_personal_byline_is_distinct_from_affiliation(tmp_path):
+    from blockference.viz.manuscript import render_front
+
+    target = render_front(tmp_path / "front.pdf", author="Ada Example", affiliation="Test Lab")
+    pdf = target.read_bytes()
+    assert b"/Author (Ada Example)" in pdf
+    assert b"/Author (Test Lab)" not in pdf
+
+
+def test_manuscript_byline_rejects_affiliation_as_second_author():
+    from scripts.build_manuscript import _byline
+
+    name = "Daniel Ari Friedman"
+    institute = "Active Inference Institute"
+    assert _byline({"authors": [{"name": name, "affiliation": institute}]}) == (name, institute)
+    for invalid in (
+        [],
+        [{"name": name}],
+        [{"name": institute, "affiliation": institute}],
+        [{"name": name}, {"name": institute}],
+    ):
+        with pytest.raises(ValueError, match="author"):
+            _byline({"authors": invalid})

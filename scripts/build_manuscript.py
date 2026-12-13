@@ -10,6 +10,7 @@ has composed the source files.
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import os
 import re
@@ -675,6 +676,21 @@ RENDER_TARGETS = {
 }
 
 
+def _byline(metadata: dict) -> tuple[str, str]:
+    """Read this paper's one personal byline without silently dropping another author."""
+    authors = metadata.get("authors")
+    if not isinstance(authors, list) or len(authors) != 1 or not isinstance(authors[0], dict):
+        raise ValueError("manuscript config must declare one author with an affiliation")
+    name = authors[0].get("name")
+    affiliation = authors[0].get("affiliation")
+    if not isinstance(name, str) or not isinstance(affiliation, str):
+        raise ValueError("manuscript author and affiliation must be text")
+    name, affiliation = name.strip(), affiliation.strip()
+    if not name or not affiliation or name.casefold() == affiliation.casefold():
+        raise ValueError("manuscript author and affiliation must be distinct and nonempty")
+    return name, affiliation
+
+
 def render_manuscript(compiled: Path, fmt: str, output: Path | None = None) -> Path:
     """Render the composed manuscript with Pandoc.
 
@@ -707,12 +723,14 @@ def render_manuscript(compiled: Path, fmt: str, output: Path | None = None) -> P
         "-o",
         str(target),
     ]
+    metadata = yaml.safe_load(metadata_path.read_text(encoding="utf-8"))
+    paper = metadata.get("paper") if isinstance(metadata, dict) else None
+    title = paper.get("title") if isinstance(paper, dict) else None
+    if not isinstance(title, str) or not title.strip():
+        raise ValueError("manuscript config must declare a nonempty paper.title")
+    author, affiliation = _byline(metadata)
+    command += ["--metadata", f"author={author}"]
     if fmt == "pdf":
-        metadata = yaml.safe_load(metadata_path.read_text(encoding="utf-8"))
-        paper = metadata.get("paper") if isinstance(metadata, dict) else None
-        title = paper.get("title") if isinstance(paper, dict) else None
-        if not isinstance(title, str) or not title.strip():
-            raise ValueError("manuscript config must declare a nonempty paper.title")
         engine = shutil.which("xelatex") or shutil.which("pdflatex")
         if engine is None:
             raise FileNotFoundError("XeLaTeX or pdfLaTeX is required to render the PDF")
@@ -720,7 +738,9 @@ def render_manuscript(compiled: Path, fmt: str, output: Path | None = None) -> P
         command += ["--metadata", f"title-meta={title.strip()}", "--pdf-engine", engine]
     with tempfile.TemporaryDirectory(prefix="grid-paper-") as folder:
         if fmt == "pdf":
-            front = render_front(Path(folder) / "preface.pdf")
+            front = render_front(
+                Path(folder) / "preface.pdf", author=author, affiliation=affiliation
+            )
             prologue = Path(folder) / "preface.tex"
             prologue.write_text(
                 r"\includepdf[pages=-]{\detokenize{" + front.as_posix() + "}}\n",
@@ -729,6 +749,14 @@ def render_manuscript(compiled: Path, fmt: str, output: Path | None = None) -> P
             header = Path(folder) / "packages.tex"
             header.write_text(r"\usepackage{pdfpages}", encoding="utf-8")
             command += ["--include-in-header", str(header), "--include-before-body", str(prologue)]
+        else:
+            # Pandoc keeps the plain author above for indexing. Its HTML template
+            # renders the escaped display variable directly below the title.
+            byline = (
+                f'{html.escape(author)}<br><em class="affiliation">'
+                f"{html.escape(affiliation)}</em>"
+            )
+            command += ["--metadata", f"title={title.strip()}", "--variable", f"author={byline}"]
         print("$", " ".join(command), flush=True)
         subprocess.run(command, cwd=REPO_ROOT, check=True)
     if not target.is_file() or target.stat().st_size == 0:
