@@ -750,16 +750,13 @@ def render_manuscript(compiled: Path, fmt: str, output: Path | None = None) -> P
             header.write_text(r"\usepackage{pdfpages}", encoding="utf-8")
             command += ["--include-in-header", str(header), "--include-before-body", str(prologue)]
         else:
-            byline = Path(folder) / "affiliation.html"
-            byline.write_text(
-                f'<p class="affiliation">{html.escape(affiliation)}</p>\n', encoding="utf-8"
+            # Pandoc keeps the plain author above for indexing. Its HTML template
+            # renders the escaped display variable directly below the title.
+            byline = (
+                f'{html.escape(author)}<br><em class="affiliation">'
+                f"{html.escape(affiliation)}</em>"
             )
-            command += [
-                "--metadata",
-                f"title={title.strip()}",
-                "--include-before-body",
-                str(byline),
-            ]
+            command += ["--metadata", f"title={title.strip()}", "--variable", f"author={byline}"]
         print("$", " ".join(command), flush=True)
         subprocess.run(command, cwd=REPO_ROOT, check=True)
     if not target.is_file() or target.stat().st_size == 0:
