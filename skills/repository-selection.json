@@ -1,0 +1,34 @@
+{
+  "schema": "aii-host-skill-bundle/v1",
+  "host_repository": "ActiveInferenceInstitute/ActiveBlockference",
+  "host_baseline": "46c54411a78f405e1aaec34c138a33bfae3663b9",
+  "skills_source": {
+    "repository": "ActiveInferenceInstitute/aii-active-inference-skills",
+    "commit": "a51b4323f4aab07011948cb223203b9410a256e5"
+  },
+  "selected_ids": [
+    "aii-discrete-perception"
+  ],
+  "selection": {
+    "repository": "ActiveInferenceInstitute/ActiveBlockference",
+    "revision": "8bdac0318dbef9ebde3a70c436c036cd23076042",
+    "url": "https://github.com/ActiveInferenceInstitute/ActiveBlockference/blob/8bdac0318dbef9ebde3a70c436c036cd23076042/docs/tutorials/README.md",
+    "direct_skills": [
+      "aii-discrete-perception"
+    ],
+    "prerequisite_skills": [],
+    "routes": [
+      {
+        "route_id": "repo-460953286",
+        "revision": "8bdac0318dbef9ebde3a70c436c036cd23076042",
+        "url": "https://github.com/ActiveInferenceInstitute/ActiveBlockference/blob/8bdac0318dbef9ebde3a70c436c036cd23076042/docs/tutorials/README.md",
+        "runtime": null,
+        "skills": [
+          "aii-discrete-perception"
+        ],
+        "qualification": "reference",
+        "run_ids": []
+      }
+    ]
+  }
+}
