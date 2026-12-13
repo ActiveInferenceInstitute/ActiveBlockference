@@ -1,7 +1,7 @@
 {
   "schema": "aii-host-skill-bundle/v1",
   "host_repository": "ActiveInferenceInstitute/ActiveBlockference",
-  "host_baseline": "fd3e81aba6154b35c7cd596e10d19b0e216d1c80",
+  "host_baseline": "46c54411a78f405e1aaec34c138a33bfae3663b9",
   "skills_source": {
     "repository": "ActiveInferenceInstitute/aii-active-inference-skills",
     "commit": "a51b4323f4aab07011948cb223203b9410a256e5"

@@ -4,9 +4,10 @@ One-line definitions for terms that recur across this repository.
 
 | Term                                | One-line definition                                                                                          |
 |-------------------------------------|--------------------------------------------------------------------------------------------------------------|
-| **Active Inference (AIF)**          | A first-principles theory of perception, learning, and action: minimise (expected) variational free energy.  |
-| **Free energy `F`**                 | Tractable upper bound on surprise; `F = E_q[log q(s) − log p(o, s)]`.                                        |
-| **Expected free energy `G(π)`**     | Future-oriented free energy under policy π; decomposes into epistemic (info-gain) + pragmatic (preference).  |
+| **Active Inference (AIF)** | A framework for inference and action under a generative model. |
+| **Variational free energy `F`** | Upper bound on negative log evidence for the observed data under the specified joint model. |
+| **Expected free energy `G(π)`** | Here the sum of conditional observation entropy and preference risk after each action, with finite logarithms. |
+| **Generalized free energy** | A functional over beliefs including latent future observations. See [the three objectives](../design/theory.md). |
 | **Generative model**                | The agent's hypothesised joint distribution `p(o, s, π)` over observations, hidden states, and policies.     |
 | **Hidden state `s`**                | The unobserved cause of observations, inferred via Bayes.                                                    |
 | **Observation `o`**                 | What the agent's sensors deliver at a timestep.                                                              |

@@ -4,19 +4,27 @@ This document explains the discrete-state Active Inference (AIF) loop
 that ActiveBlockference implements. It is intentionally short — the
 canonical references are listed at the end.
 
-## The free-energy principle in one paragraph
+## Three questions about free energy
 
-A self-organising system that persists in a non-equilibrium steady state
-must minimise the *surprise* of its sensory observations. Surprise is
-intractable, so the system minimises a tractable upper bound: the
-**variational free energy** `F`. **Active Inference** adds the imperative
-that the system can also act, and so it additionally minimises the
-**expected free energy** `G(π)` of future trajectories under each
-candidate policy π.
+**What explains the observation?** Variational free energy for an observed
+$o$ is $F(q;o)=\sum_s q(s)\log(q(s)/p(s,o))$. At the exact posterior
+it equals negative log evidence when the event has positive probability.
+The grid computes a finite-log state update directly.
 
-## The five matrices
+**What might a control reveal or achieve?** Expected free energy $G$
+scores predicted observations and states for each plan. The policy sampler
+uses the risk and ambiguity convention below.
 
-ActiveBlockference works with a discrete POMDP factored as:
+**Which future beliefs are being optimized?** Generalized free energy
+requires specifying a joint model of past and future variables, including
+which future outcomes remain latent. The grid has no separate optimizer for
+that functional. Adding the two reported traces reconstructs $G$ only.
+
+## Runtime fields and the GNN representation
+
+The grid has four probability arrays and an ordered action vocabulary.
+The [GNN export](../../specs/gridworld_3x3.gnn.md) uses `E` for the uniform
+prior over complete plans. The table uses runtime names.
 
 | Matrix | Math                                                | Meaning                                                                            |
 |--------|-----------------------------------------------------|------------------------------------------------------------------------------------|
@@ -37,16 +45,13 @@ In `ActiveGridference` for an `n×n` grid:
 For each timestep `t`:
 
 1. **Observe** `o_t`, get its index in `grid`.
-2. **Infer** posterior over hidden states:
-   `q(s_t) = softmax(log A[o_t, :] + log prior_t)`.
-3. **Score policies** by expected free energy
-   `G(π) = Σ_t  q(s_t∣π) · H[A]  +  KL(q(o_t∣π) ∥ C)`,
-   where the first term is *epistemic* (information gain about states)
-   and the second is *pragmatic* (preferences over outcomes).
-4. **Select policy** with `Q(π) = softmax(-G(π))`.
-5. **Marginalise** the action: `P(u) = Σ_π π[0] · Q(π)`; **sample** an
-   action `u_t`.
-6. **Propagate** the prior: `prior_{t+1} = B[:, :, u_t] · q(s_t)`.
+2. **Infer** the state law from the likelihood row and prior with finite
+   logarithms. Label this initial posterior $q_0$.
+3. **Predict** $q_k=B^{(u_{k-1})}q_{k-1}$ and $m_k=Aq_k$ after each action.
+4. **Accumulate** observation ambiguity and preference risk over these steps.
+5. **Weight plans** with $Q(\pi)=\operatorname{softmax}(-G(\pi))$.
+6. **Sample a movement** from $P(u)=\sum_{\pi:\pi_0=u} Q(\pi)$ and propagate
+   the prior with the sampled transition applied to $q_0$.
 
 The corresponding code paths:
 
@@ -67,19 +72,30 @@ slice and represents an all-zero slice by a uniform distribution. This
 explicit fallback is deterministic and prevents an undefined posterior from
 entering the loop.
 
-## Why expected free energy decomposes into epistemic + pragmatic
+## Conditional entropy and predictive entropy
 
-`G(π)` admits the rewriting:
+For positive preferences and exact logs, a single predicted step contributes
 
-```
-G(π) = E_q[ log q(s_t∣π) − log p(o_t, s_t∣π) ]
-     ≈  H[ A · q(s_t∣π) ]                       # ambiguity
-       + KL( A · q(s_t∣π) ∥ C )                  # risk / preference
-```
+$$
+\sum_s q_k(s)H(A_{\cdot,s}) + D_{\mathrm{KL}}(m_k\Vert C)
+= -\sum_o m_k(o)\log C(o) - I(S_k;O_k).
+$$
 
-Minimising `G` therefore *simultaneously* explores (reduces ambiguity)
-and exploits (matches preferred outcomes). That's why a single objective
-can resolve the explore/exploit dilemma.
+The identity follows by expanding KL and using
+$I(S_k;O_k)=H(m_k)-\sum_s q_k(s)H(A_{\cdot,s})$.
+The stored `epistemic` vector contains the accumulated conditional entropy.
+On an identity grid this vector vanishes even if the next state is uncertain.
+The stored `pragmatic` vector contains accumulated preference risk.
+
+The code uses `log(max(x, MIN_PROB))` throughout. A one-hot preference
+penalizes a deterministic miss by `-log(MIN_PROB)`. Exact KL is infinite
+in that case. The finite score should be compared with other implementations
+only after aligning their treatment of zero probabilities.
+
+The [two-state example](../manuscript/02_formal_model.md) shows a change of
+action ranking if the wrong entropy is used. Run
+`uv run pytest -q tests/test_scoring_semantics.py` to check it alongside
+the control timing and first-action marginal.
 
 ## Mapping to cadCAD
 
