@@ -46,7 +46,7 @@ def _examples():
     )
 
 
-def _draw(ax, page, data):
+def _draw(ax, page, data, author, affiliation):
     from matplotlib.patches import Circle
 
     ax.set(xlim=(0, 612), ylim=(792, 0))
@@ -78,7 +78,9 @@ def _draw(ax, page, data):
             line(204, y, 204 + 284 * x / maximum, y, accent, 13)
         text(561, y, f"{x:.3f}", 12, bold=True, anchor="right", accent=accent)
 
-    text(48, 42, "ACTIVE INFERENCE INSTITUTE", 10, bold=True)
+    if author:
+        text(48, 30, author, 11, bold=True)
+        text(48, 46, affiliation, 9)
     text(
         564,
         42,
@@ -240,7 +242,7 @@ def _draw(ax, page, data):
         )
 
 
-def render_front(target: Path) -> Path:
+def render_front(target: Path, *, author: str = "", affiliation: str = "") -> Path:
     """Write a vector cover and four diagnostic plates as one five-page PDF."""
     if target.suffix.lower() != ".pdf":
         raise ValueError("The manuscript preface requires a PDF target")
@@ -256,12 +258,12 @@ def render_front(target: Path) -> Path:
         path = Path(folder) / target.name
         with (
             matplotlib.rc_context({"pdf.fonttype": 42}),
-            PdfPages(path, metadata={"CreationDate": None}) as pdf,
+            PdfPages(path, metadata={"CreationDate": None, "Author": author or None}) as pdf,
         ):
             for page in range(5):
                 fig = plt.figure(figsize=(8.5, 11), facecolor="white")
                 try:
-                    _draw(fig.add_axes((0, 0, 1, 1)), page, data)
+                    _draw(fig.add_axes((0, 0, 1, 1)), page, data, author, affiliation)
                     pdf.savefig(fig)
                 finally:
                     plt.close(fig)
