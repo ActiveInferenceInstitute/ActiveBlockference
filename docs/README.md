@@ -64,3 +64,11 @@ scientific hypothesis.
 
 - [Reference](reference/README.md)
 - [Design](design/README.md)
+
+## Where can two grid simulations first disagree?
+
+Trace one transition in the
+[deterministic dynamics](manuscript/03_deterministic_dynamics.md) from the current grid
+through the selected move. Compare that state with the
+[validation procedure](manuscript/05_validation.md) before comparing final totals. This
+isolates differences in transition order from differences in agent beliefs.
