@@ -11,7 +11,9 @@ The model uses a finite partially observable Markov decision process with an
 identity likelihood matrix, affordance-specific transition tensors, explicit
 preferences, and enumerated policies. The execution loop performs observation,
 state inference, expected-free-energy evaluation, policy marginalisation,
-action sampling, and prior propagation. A separate `GridWorld` applies the
+action sampling, and prior propagation. A two-state calculation shows how
+substituting predictive entropy for sensor ambiguity reverses the preferred
+action. We also identify the finite penalty implied by a point preference. A separate `GridWorld` applies the
 same action semantics to simultaneous multi-agent moves, resolving boundary
 conditions, occupied targets, shared targets, and swaps deterministically.
 
