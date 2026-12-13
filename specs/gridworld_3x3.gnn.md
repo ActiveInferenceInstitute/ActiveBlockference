@@ -197,12 +197,18 @@ Transition (deterministic, boundary clamped):
   move(RIGHT, (y, x)) = (y, min(dimension - 1, x + 1))
   move(STAY, (y, x)) = (y, x)
 
-State inference and policy evaluation (per step):
-  q(s) = softmax(log A[o, :] + log prior)
-  G(pi) = sum over horizon of ambiguity(H[A q(s)]) + risk(KL(A q(s) || C))
-  Q(pi) = softmax(-G(pi))
-  P(u) = sum over policies of pi[0] * Q(pi)
-  prior_next = B[:, :, u] q(s)
+State inference and policy evaluation (natural logs, eps = 1e-16):
+  log_eps(x) = log(max(x, eps))
+  H(p) = -sum_o p[o] log_eps(p[o])
+  risk(m, C) = sum_o m[o] (log_eps(m[o]) - log_eps(C[o]))
+  q_0 = softmax(log_eps(A[o, :]) + log_eps(prior))
+  q_k = B[:, :, pi[k-1]] q_(k-1) for k = 1,...,horizon
+  m_k = A q_k
+  ambiguity_k = sum_s q_k(s) H(A[:, s])
+  G(pi) = sum over k = 1,...,horizon of (ambiguity_k + risk(m_k, C))
+  Q(pi) = softmax(-G(pi)) for a uniform policy prior
+  P(u) = sum over policies with pi[0] == u of Q(pi)
+  prior_next = B[:, :, u] q_0
 
 ## Time
 
