@@ -16,6 +16,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from collections import defaultdict
 from pathlib import Path
 
@@ -23,6 +24,7 @@ import yaml
 
 from blockference.config import load_manuscript_experiment
 from blockference.manuscript_links import rebase_local_links
+from blockference.viz.manuscript import render_front
 
 if __package__:
     from scripts.validate_manuscript import figure_registry_errors
@@ -716,8 +718,19 @@ def render_manuscript(compiled: Path, fmt: str, output: Path | None = None) -> P
             raise FileNotFoundError("XeLaTeX or pdfLaTeX is required to render the PDF")
         # Pandoc uses title-meta for PDF metadata without emitting a title page.
         command += ["--metadata", f"title-meta={title.strip()}", "--pdf-engine", engine]
-    print("$", " ".join(command), flush=True)
-    subprocess.run(command, cwd=REPO_ROOT, check=True)
+    with tempfile.TemporaryDirectory(prefix="grid-paper-") as folder:
+        if fmt == "pdf":
+            front = render_front(Path(folder) / "preface.pdf")
+            prologue = Path(folder) / "preface.tex"
+            prologue.write_text(
+                r"\includepdf[pages=-]{\detokenize{" + front.as_posix() + "}}\n",
+                encoding="utf-8",
+            )
+            header = Path(folder) / "packages.tex"
+            header.write_text(r"\usepackage{pdfpages}", encoding="utf-8")
+            command += ["--include-in-header", str(header), "--include-before-body", str(prologue)]
+        print("$", " ".join(command), flush=True)
+        subprocess.run(command, cwd=REPO_ROOT, check=True)
     if not target.is_file() or target.stat().st_size == 0:
         raise ValueError(f"renderer produced no usable output at {target}")
     return target
