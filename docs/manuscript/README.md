@@ -75,3 +75,23 @@ The figure registry checks names and source references independently of these
 toolchain-dependent bytes. Each declaration must have SVG and PNG companions,
 match the ordered source's image label and filename, and be used by that source.
 Generated and committed filename sets must both match the registry.
+
+## Reading and regenerating the opening pages
+
+The PDF opens with a grid trajectory. Pages 2–5 illustrate a noiseless
+sensor, the control ranking under two entropy conventions, the finite
+penalty for an impossible preference and the first-action marginal. The
+two-state controls and the example policy weights are teaching inputs.
+They are separate from the seeded grid experiment in the results section.
+
+Use `uv run python scripts/build_manuscript.py --render pdf` with Pandoc
+and a LaTeX installation that includes `pdfpages`. The [vector renderer](../../blockference/viz/manuscript.py)
+evaluates the package's scoring and marginalization functions and writes
+a temporary five-page PDF. Pandoc inserts it before the abstract. The
+article and its four registered figures are also available through
+`--render html`. The HTML edition starts with the article.
+
+Use `uv run pytest -q tests/test_scoring_semantics.py tests/test_manuscript_front.py`
+to compare the plotted values with closed forms and check the PDF page count.
+The [formal model](02_formal_model.md) specifies the likelihood orientation,
+the control clock and the logarithm floor.
