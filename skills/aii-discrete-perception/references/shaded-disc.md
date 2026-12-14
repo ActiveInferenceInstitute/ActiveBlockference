@@ -22,3 +22,7 @@ uv run --locked step-by-step compare output/foundations output/disc-lab
 ```
 
 4. Inspect `output/foundations/summaries/perception.csv` and the comparison report. Upstream documents evidence `0.46` for the baseline and the concave posterior changing from approximately `0.8804` to `0.0833`. Compare the two normalized posterior vectors and identify the changed likelihood row. Retain the original model, edited model, validation result, summary, and comparison report. [Shaded-disc model](https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/models/perception.md) · [Step-by-Step commands and expected results](https://github.com/ActiveInferenceInstitute/Step_By_Step_Active_Inference/blob/30c25a2a730e639c97858b286b447e9e711d46cd/README.md)
+
+## Predict an update with unequal priors
+
+Set the prior over bright and dark to `[0.25, 0.75]` and the likelihood of the observed cue to `[0.8, 0.2]` in that order. Numerators are `0.20` and `0.15`. The posterior is `[4/7, 3/7]`. If the reported result is `[0.8, 0.2]`, check whether the prior was multiplied in. If the observation is impossible under both states, report a zero normalizer and review the observation model.
