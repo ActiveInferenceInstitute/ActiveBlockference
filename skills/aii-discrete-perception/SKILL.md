@@ -28,7 +28,7 @@ Return one row per observation with the likelihood row, weighted products, their
 
 ## First check
 
-For the first shaded-disc check, change just the observation on a copy and calculate both normalized belief vectors. Explain which likelihood row accounts for the change. If an observation has zero marginal likelihood, report that the update is undefined for the fixture and recheck the declared categories.
+For the shaded-disc observation swap, return both weighted rows, both normalizers, and their posteriors in shared state order. A proposed result that simply copies the likelihood can still sum to one. Inspect the prior-weighted products before accepting it. If the likelihood is zero in every supported state, stop at a zero normalizer and leave the posterior undefined.
 
 ## Choose a reference
 
