@@ -26,3 +26,7 @@ uv run --locked step-by-step compare output/foundations output/disc-lab
 ## Predict an update with unequal priors
 
 Set the prior over bright and dark to `[0.25, 0.75]` and the likelihood of the observed cue to `[0.8, 0.2]` in that order. Numerators are `0.20` and `0.15`. The posterior is `[4/7, 3/7]`. If the reported result is `[0.8, 0.2]`, check whether the prior was multiplied in. If the observation is impossible under both states, report a zero normalizer and review the observation model.
+
+## Check the effect of the same cue in a different prior
+
+As a paper control, retain the likelihood of the observed cue `[0.8, 0.2]` and swap the prior to `[0.75, 0.25]`. Products are now `[0.60, 0.05]` and the normalizer is 0.65. The posterior is `[12/13, 1/13]`. Record this as a prior-only contrast separate from the model's observation-only trace. It can expose a worksheet or implementation that normalizes only the likelihood.
