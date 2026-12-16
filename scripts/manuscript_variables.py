@@ -2,8 +2,9 @@
 
 Manuscript prose uses ``{{token}}`` placeholders; the declared values come from
 this generated file rather than from hand-copied literals. The values are read
-from ``pyproject.toml`` (Python floor and package version), the executable
-manuscript configuration, the CI workflow, and the upstream ``gnn.importers``
+from ``pyproject.toml`` (Python floor), manuscript metadata (cited software
+artifact version), the executable experiment configuration, the CI workflow,
+and the upstream ``gnn.importers``
 reader for the ``gnn_*`` keys. The reader needs the pinned GNN runtime
 (``GNN_RUNTIME_PYTHON``) because its distribution resolves NumPy 2.x while this
 package resolves NumPy 1.x.
@@ -87,6 +88,9 @@ def build(*, gnn_runtime: str | None = None) -> dict[str, object]:
     project = _project()
     job_key, job_name = _gnn_job()
     metadata = yaml.safe_load(MANUSCRIPT_CONFIG_PATH.read_text(encoding="utf-8"))
+    artifact_version = metadata["metadata"]["software_artifact_version"]
+    if not isinstance(artifact_version, str) or not artifact_version.strip():
+        raise ValueError("metadata.software_artifact_version must be a nonempty string")
     selected, config = load_manuscript_experiment(ROOT, metadata)
     config_path = selected.relative_to(ROOT.resolve()).as_posix()
     gnn = _gnn_variables(job_key, job_name, gnn_runtime=gnn_runtime)
@@ -115,13 +119,13 @@ def build(*, gnn_runtime: str | None = None) -> dict[str, object]:
     return {
         "schema": SCHEMA,
         "python_requires": _python_requires(str(project["requires-python"])),
-        "package_version": str(project["version"]),
+        "package_version": artifact_version,
         "gate_entry_point": "scripts/release_check.py",
         **gnn,
         **experiment_values,
         "sources": {
             "python_requires": "pyproject.toml [project].requires-python",
-            "package_version": "pyproject.toml [project].version",
+            "package_version": "docs/manuscript/config.yaml metadata.software_artifact_version",
             "gate_entry_point": "scripts/release_check.py",
             "gnn_pin_path": "gnn.importers.importer_variables pin_path",
             "gnn_pin_schema": "gnn.importers.importer_variables pin_schema",

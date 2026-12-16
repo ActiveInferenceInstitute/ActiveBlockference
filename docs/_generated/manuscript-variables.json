@@ -37,7 +37,7 @@
     "gnn_pin_schema": "gnn.importers.importer_variables pin_schema",
     "gnn_repository": "gnn.importers.importer_variables repository",
     "gnn_tag": "gnn.importers.importer_variables tag",
-    "package_version": "pyproject.toml [project].version",
+    "package_version": "docs/manuscript/config.yaml metadata.software_artifact_version",
     "python_requires": "pyproject.toml [project].requires-python"
   }
 }
