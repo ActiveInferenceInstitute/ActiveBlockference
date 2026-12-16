@@ -44,6 +44,8 @@ render:
   numbering: "deterministic-by-source-order"
 
 metadata:
+  # Software artifact discussed and cited by this manuscript edition.
+  software_artifact_version: "1.0.0"
   license: "MIT"
   language: "en"
   source_of_truth: "docs/manuscript/[0-9][0-9]_*.md"

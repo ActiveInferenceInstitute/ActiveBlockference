@@ -38,6 +38,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import tomllib
 from pathlib import Path
 
 from blockference.gnn_runtime import resolve_gnn_runtime
@@ -272,12 +273,16 @@ def _package_smoke() -> list[list[str]]:
             ]
         )
         _run(commands[-1])
+        project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+        package, version = project["name"], project["version"]
         commands.append(
             [
                 str(python),
                 "-I",
                 "-c",
-                "from blockference import GridWorld; "
+                "from importlib.metadata import version; "
+                "from blockference import GridWorld, __version__; "
+                f"assert __version__ == version({package!r}) == {version!r}; "
                 "assert GridWorld(2, {'agent': (0, 0)}).current_state == {'agent': (0, 0)}",
             ]
         )
