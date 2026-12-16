@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "repository": "ActiveInferenceInstitute/ActiveBlockference",
+  "tag": "v2026.12.16",
+  "mode": "python",
+  "anchors": [
+    "pyproject.toml",
+    "blockference/__init__.py",
+    "scripts/release_check.py",
+    "specs/gnn-pin.json"
+  ],
+  "rationale": "The standalone Python wheel uses the release date while the manuscript, model specs and GNN dependencies retain their own versions."
+}

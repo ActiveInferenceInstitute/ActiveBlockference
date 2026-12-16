@@ -83,7 +83,7 @@ def test_gate_records_missing_external_runtime_before_executing_any_arm(tmp_path
 
 
 def _manuscript_sources(root):
-    (root / "pyproject.toml").write_text('[project]\nversion="1.0.0"\nrequires-python=">=3.11"\n', encoding="utf-8")
+    (root / "pyproject.toml").write_text('[project]\nversion="2026.12.16"\nrequires-python=">=3.11"\n', encoding="utf-8")
     workflow = root / ".github" / "workflows" / "ci.yml"
     workflow.parent.mkdir(parents=True)
     workflow.write_text("jobs:\n  gnn-conformance:\n    name: GNN conformance\n", encoding="utf-8")
@@ -92,7 +92,13 @@ def _manuscript_sources(root):
     selected.write_text('engine="CaDcAd"\n[grid]\ndimension=4\nplanning_length=1\n', encoding="utf-8")
     metadata = root / "docs" / "manuscript" / "config.yaml"
     metadata.parent.mkdir(parents=True)
-    metadata.write_text(yaml.safe_dump({"experiment": {"config_path": "configs/alternate.toml"}}), encoding="utf-8")
+    metadata.write_text(
+        yaml.safe_dump({
+            "experiment": {"config_path": "configs/alternate.toml"},
+            "metadata": {"software_artifact_version": "1.0.0"},
+        }),
+        encoding="utf-8",
+    )
     return metadata, workflow
 
 
@@ -126,6 +132,10 @@ def test_manuscript_variables_consume_the_selected_runtime_and_typed_config(
     assert payload["experiment_engine"] == "cadcad"
     assert payload["experiment_dimension"] == 4
     assert payload["experiment_config_path"] == "configs/alternate.toml"
+    assert payload["package_version"] == "1.0.0"
+    assert payload["sources"]["package_version"] == (
+        "docs/manuscript/config.yaml metadata.software_artifact_version"
+    )
 
 
 @pytest.mark.parametrize("outputs", [[], ["one.whl", "two.whl"]])
@@ -159,6 +169,9 @@ def test_package_smoke_installs_only_its_own_fresh_bytes_across_invocations(tmp_
     stale.parent.mkdir()
     stale.write_bytes(b"do not install or delete")
     monkeypatch.setattr(gate, "ROOT", tmp_path)
+    (tmp_path / "pyproject.toml").write_text(
+        '[project]\nname = "active-blockference"\nversion = "1.0.0"\n', encoding="utf-8"
+    )
     directories, installed, checked = [], [], []
 
     def run(command, **_kwargs):
