@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "active-blockference"
-version = "1.0.0"
+version = "2026.12.16"
 description = "Active Inference agents in cadCAD — discrete-state generative models for grid-world, multi-agent, and graph environments."
 readme = "README.md"
 requires-python = ">=3.11"

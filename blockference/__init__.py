@@ -32,7 +32,7 @@ from blockference.pipeline import (
 )
 from blockference.viz import plot_efe
 
-__version__ = "1.0.0"
+__version__ = "2026.12.16"
 
 __all__ = [
     "ActiveGridference",
