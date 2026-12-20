@@ -11,8 +11,8 @@
     "gnn": {
       "commands": [
         "uv run python scripts/export_gnn_spec.py --check",
-        "/Users/friedman/Documents/Git/gitvault/Username/ActiveInferenceInstitute/Public/Generalized_Notation_Notation/.venv/bin/python -m gnn.importers check --repo . --require-pointer --workflow .github/workflows/ci.yml --job gnn-conformance",
-        "uv run python scripts/validate_gnn_spec.py --gnn-runtime /Users/friedman/Documents/Git/gitvault/Username/ActiveInferenceInstitute/Public/Generalized_Notation_Notation/.venv/bin/python --json"
+        "../Generalized_Notation_Notation/.venv/bin/python -m gnn.importers check --repo . --require-pointer --workflow .github/workflows/ci.yml --job gnn-conformance",
+        "uv run python scripts/validate_gnn_spec.py --gnn-runtime ../Generalized_Notation_Notation/.venv/bin/python --json"
       ],
       "seconds": 2.04,
       "status": "passed"
@@ -38,8 +38,8 @@
       "commands": [
         "uv build",
         "uv export --locked --no-dev --no-emit-project --no-hashes --output-file /var/folders/qs/rxkntx5d4hlgz0c7x8v15gym0000gn/T/activeblockference-package-slxeykv5/constraints.txt",
-        "uv venv --python /Users/friedman/Documents/Git/gitvault/Username/ActiveInferenceInstitute/Public/ActiveBlockference/.venv/bin/python /var/folders/qs/rxkntx5d4hlgz0c7x8v15gym0000gn/T/activeblockference-package-slxeykv5/venv",
-        "uv pip install --python /var/folders/qs/rxkntx5d4hlgz0c7x8v15gym0000gn/T/activeblockference-package-slxeykv5/venv/bin/python --constraint /var/folders/qs/rxkntx5d4hlgz0c7x8v15gym0000gn/T/activeblockference-package-slxeykv5/constraints.txt /Users/friedman/Documents/Git/gitvault/Username/ActiveInferenceInstitute/Public/ActiveBlockference/dist/active_blockference-1.0.0-py3-none-any.whl",
+        "uv venv --python ./.venv/bin/python /var/folders/qs/rxkntx5d4hlgz0c7x8v15gym0000gn/T/activeblockference-package-slxeykv5/venv",
+        "uv pip install --python /var/folders/qs/rxkntx5d4hlgz0c7x8v15gym0000gn/T/activeblockference-package-slxeykv5/venv/bin/python --constraint /var/folders/qs/rxkntx5d4hlgz0c7x8v15gym0000gn/T/activeblockference-package-slxeykv5/constraints.txt ./dist/active_blockference-1.0.0-py3-none-any.whl",
         "/var/folders/qs/rxkntx5d4hlgz0c7x8v15gym0000gn/T/activeblockference-package-slxeykv5/venv/bin/python -I -c from blockference import GridWorld; assert GridWorld(2, {'agent': (0, 0)}).current_state == {'agent': (0, 0)}"
       ],
       "seconds": 8.91,
@@ -132,7 +132,7 @@
         },
         "package": {
           "commands": [],
-          "error": "Command '['uv', 'pip', 'install', '--python', '/private/tmp/activeblockference-estate.8EbtJ4/tmp/activeblockference-package-cppzgeqk/venv/bin/python', '--constraint', '/private/tmp/activeblockference-estate.8EbtJ4/tmp/activeblockference-package-cppzgeqk/constraints.txt', '/Users/friedman/Documents/Git/gitvault/Username/ActiveInferenceInstitute/Public/ActiveBlockference/dist/active_blockference-1.0.0-py3-none-any.whl']' returned non-zero exit status 1.",
+          "error": "Command '['uv', 'pip', 'install', '--python', '/private/tmp/activeblockference-estate.8EbtJ4/tmp/activeblockference-package-cppzgeqk/venv/bin/python', '--constraint', '/private/tmp/activeblockference-estate.8EbtJ4/tmp/activeblockference-package-cppzgeqk/constraints.txt', './dist/active_blockference-1.0.0-py3-none-any.whl']' returned non-zero exit status 1.",
           "seconds": 1.67,
           "status": "failed"
         },
@@ -181,7 +181,7 @@
       "arms": {
         "package": {
           "commands": [],
-          "error": "Command '['uv', 'pip', 'install', '--python', '/private/tmp/activeblockference-estate.8EbtJ4/tmp/activeblockference-package-uftvgkxi/venv/bin/python', '--constraint', '/private/tmp/activeblockference-estate.8EbtJ4/tmp/activeblockference-package-uftvgkxi/constraints.txt', '/Users/friedman/Documents/Git/gitvault/Username/ActiveInferenceInstitute/Public/ActiveBlockference/dist/active_blockference-1.0.0-py3-none-any.whl']' returned non-zero exit status 1.",
+          "error": "Command '['uv', 'pip', 'install', '--python', '/private/tmp/activeblockference-estate.8EbtJ4/tmp/activeblockference-package-uftvgkxi/venv/bin/python', '--constraint', '/private/tmp/activeblockference-estate.8EbtJ4/tmp/activeblockference-package-uftvgkxi/constraints.txt', './dist/active_blockference-1.0.0-py3-none-any.whl']' returned non-zero exit status 1.",
           "seconds": 1.81,
           "status": "failed"
         }
@@ -197,8 +197,8 @@
           "commands": [
             "uv build",
             "uv export --locked --no-dev --no-emit-project --no-hashes --output-file /private/tmp/activeblockference-estate.8EbtJ4/tmp/activeblockference-package-kki5eqz6/constraints.txt",
-            "uv venv --python /Users/friedman/Documents/Git/gitvault/Username/ActiveInferenceInstitute/Public/ActiveBlockference/.venv/bin/python /private/tmp/activeblockference-estate.8EbtJ4/tmp/activeblockference-package-kki5eqz6/venv",
-            "uv pip install --python /private/tmp/activeblockference-estate.8EbtJ4/tmp/activeblockference-package-kki5eqz6/venv/bin/python --constraint /private/tmp/activeblockference-estate.8EbtJ4/tmp/activeblockference-package-kki5eqz6/constraints.txt /Users/friedman/Documents/Git/gitvault/Username/ActiveInferenceInstitute/Public/ActiveBlockference/dist/active_blockference-1.0.0-py3-none-any.whl",
+            "uv venv --python ./.venv/bin/python /private/tmp/activeblockference-estate.8EbtJ4/tmp/activeblockference-package-kki5eqz6/venv",
+            "uv pip install --python /private/tmp/activeblockference-estate.8EbtJ4/tmp/activeblockference-package-kki5eqz6/venv/bin/python --constraint /private/tmp/activeblockference-estate.8EbtJ4/tmp/activeblockference-package-kki5eqz6/constraints.txt ./dist/active_blockference-1.0.0-py3-none-any.whl",
             "/private/tmp/activeblockference-estate.8EbtJ4/tmp/activeblockference-package-kki5eqz6/venv/bin/python -I -c from blockference import GridWorld; assert GridWorld(2, {'agent': (0, 0)}).current_state == {'agent': (0, 0)}"
           ],
           "seconds": 14.86,
@@ -333,8 +333,8 @@
         "gnn": {
           "commands": [
             "uv run python scripts/export_gnn_spec.py --check",
-            "/Users/friedman/Documents/Git/gitvault/Username/ActiveInferenceInstitute/Public/Generalized_Notation_Notation/.venv/bin/python -m gnn.importers check --repo . --require-pointer --workflow .github/workflows/ci.yml --job gnn-conformance",
-            "uv run python scripts/validate_gnn_spec.py --gnn-runtime /Users/friedman/Documents/Git/gitvault/Username/ActiveInferenceInstitute/Public/Generalized_Notation_Notation/.venv/bin/python --json"
+            "../Generalized_Notation_Notation/.venv/bin/python -m gnn.importers check --repo . --require-pointer --workflow .github/workflows/ci.yml --job gnn-conformance",
+            "uv run python scripts/validate_gnn_spec.py --gnn-runtime ../Generalized_Notation_Notation/.venv/bin/python --json"
           ],
           "seconds": 2.04,
           "status": "passed"
@@ -360,8 +360,8 @@
           "commands": [
             "uv build",
             "uv export --locked --no-dev --no-emit-project --no-hashes --output-file /var/folders/qs/rxkntx5d4hlgz0c7x8v15gym0000gn/T/activeblockference-package-slxeykv5/constraints.txt",
-            "uv venv --python /Users/friedman/Documents/Git/gitvault/Username/ActiveInferenceInstitute/Public/ActiveBlockference/.venv/bin/python /var/folders/qs/rxkntx5d4hlgz0c7x8v15gym0000gn/T/activeblockference-package-slxeykv5/venv",
-            "uv pip install --python /var/folders/qs/rxkntx5d4hlgz0c7x8v15gym0000gn/T/activeblockference-package-slxeykv5/venv/bin/python --constraint /var/folders/qs/rxkntx5d4hlgz0c7x8v15gym0000gn/T/activeblockference-package-slxeykv5/constraints.txt /Users/friedman/Documents/Git/gitvault/Username/ActiveInferenceInstitute/Public/ActiveBlockference/dist/active_blockference-1.0.0-py3-none-any.whl",
+            "uv venv --python ./.venv/bin/python /var/folders/qs/rxkntx5d4hlgz0c7x8v15gym0000gn/T/activeblockference-package-slxeykv5/venv",
+            "uv pip install --python /var/folders/qs/rxkntx5d4hlgz0c7x8v15gym0000gn/T/activeblockference-package-slxeykv5/venv/bin/python --constraint /var/folders/qs/rxkntx5d4hlgz0c7x8v15gym0000gn/T/activeblockference-package-slxeykv5/constraints.txt ./dist/active_blockference-1.0.0-py3-none-any.whl",
             "/var/folders/qs/rxkntx5d4hlgz0c7x8v15gym0000gn/T/activeblockference-package-slxeykv5/venv/bin/python -I -c from blockference import GridWorld; assert GridWorld(2, {'agent': (0, 0)}).current_state == {'agent': (0, 0)}"
           ],
           "seconds": 8.91,
