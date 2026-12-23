@@ -25,9 +25,12 @@ fail-closed validation, and the canonical release gate
 
 ## Security-relevant behaviour of this project
 
-* The core package, its tests, notebooks, and release gate make no network
-  requests. The only network-capable path is the optional OpenAI GRTs
-  provider, which is selected explicitly (`--provider openai`), requires the
+* The core package, its tests, and its default/fast arms make no network
+  requests. Two release-gate arms are network-capable: the `gnn` arm performs
+  remote tag verification (`git ls-remote` in `scripts/validate_gnn_spec.py`),
+  and the `package` arm installs a wheel plus locked dependencies from PyPI.
+  The other network-capable path is the optional OpenAI GRTs provider, which
+  is selected explicitly (`--provider openai`), requires the
   `active-blockference[research]` extra, and reads `OPENAI_API_KEY` from the
   environment only when it is used.
 * Configuration loaders reject unknown keys and malformed paths. Committed

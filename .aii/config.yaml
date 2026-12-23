@@ -73,7 +73,7 @@ tasks:
 docs:
 - README.md
 - AGENTS.md
-- docs/INTEGRATION.md
+- .aii/docs/INTEGRATION.md
 - docs/README.md
 - docs/AGENTS.md
 schema: aii-sidecar/v1
