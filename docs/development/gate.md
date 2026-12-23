@@ -39,7 +39,7 @@ measurements.
 | `lint` | `uv run ruff check blockference tests GRTs scripts` | yes |
 | `types` | `uv run mypy blockference` (configured at the `requires-python` floor) | yes |
 | `test` | `uv run pytest -m "not slow"` | no |
-| `test-full` | `uv run pytest --cov=blockference --cov-report=term --cov-report=xml --cov-fail-under=90` | yes |
+| `test-full` | `uv run pytest --cov=blockference --cov=GRTs --cov-report=term --cov-report=xml --cov-fail-under=90` | yes |
 | `docs` | `scripts/check_docs_links.py`, `scripts/gate_metrics.py --check` | yes |
 | `manuscript` | `scripts/manuscript_variables.py --check`, `scripts/validate_manuscript.py`, `scripts/build_manuscript.py`, `scripts/build_manuscript.py --check`; `gnn_*` metadata comes from checked producer inspection, not a qualification verdict | yes |
 | `gnn` | `scripts/export_gnn_spec.py --check`, then `scripts/validate_gnn_spec.py --verify-tag-remote`, which owns both guarded deep conformance and the shared syntax/pointer/workflow/job check; remote tag verification needs network | yes |

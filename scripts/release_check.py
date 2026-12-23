@@ -187,6 +187,10 @@ def _plan(
                 "run",
                 "pytest",
                 "--cov=blockference",
+                # GRTs is a packaged console script with its own tests; leave it
+                # outside the coverage gate and the gate stops measuring part of
+                # what the wheel ships.
+                "--cov=GRTs",
                 "--cov-report=term",
                 "--cov-report=xml",
                 "--cov-fail-under=90",
