@@ -48,6 +48,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import inspect
 import json
 import os
 import subprocess
@@ -245,9 +246,12 @@ def materialize_pin(gnn_root: Path, pin: dict[str, Any], target: Path) -> tuple[
     if completed.returncode != 0:
         raise Unavailable(f"git archive failed for {commit}: {completed.stderr.strip()}")
     with tarfile.open(archive) as handle:
-        try:
+        # Use the data filter where the interpreter supports it. Detect the
+        # parameter instead of catching TypeError, which would also swallow a
+        # TypeError raised while extracting and silently fall back unfiltered.
+        if "filter" in inspect.signature(tarfile.TarFile.extractall).parameters:
             handle.extractall(target, filter="data")
-        except TypeError:  # pragma: no cover - Python < 3.12 fallback
+        else:  # pragma: no cover - Python without the extraction-filter backport
             handle.extractall(target)
     archive.unlink()
     return target, f"git archive of {commit}"
