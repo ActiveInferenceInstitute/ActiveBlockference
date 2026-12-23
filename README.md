@@ -8,6 +8,12 @@ artefacts, and fail-closed validation.
 [![CI](https://github.com/ActiveInferenceInstitute/ActiveBlockference/actions/workflows/ci.yml/badge.svg)](https://github.com/ActiveInferenceInstitute/ActiveBlockference/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
+**Hosted CI is currently unavailable.** GitHub Actions is unavailable for the
+organization, so `ci.yml` does not run and the badge above is not current
+evidence. Until hosted runs return, the merge evidence is a local
+`uv run python scripts/release_check.py --arm all` on the exact commit being
+merged; see [`docs/development/gate.md`](docs/development/gate.md).
+
 ## Contents
 
 - [Quick start](#quick-start)
