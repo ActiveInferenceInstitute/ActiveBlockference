@@ -2,8 +2,13 @@
 
 One entry point runs every local gate:
 [`../scripts/release_check.py`](../../scripts/release_check.py). Each arm is a
-separately runnable selection, and CI invokes the same arms instead of keeping a
-second copy of any command.
+separately runnable selection, and the `ci` workflow is written to invoke the
+same arms instead of keeping a second copy of any command.
+
+**Hosted CI is currently unavailable.** GitHub Actions is unavailable for the
+organization, so `ci.yml` does not run; until hosted runs return, the local gate
+above on the exact commit being merged is the evidence. The workflow file stays
+as the contract for when hosted CI returns.
 
 ```bash
 uv run python scripts/release_check.py              # fast arms (default)
