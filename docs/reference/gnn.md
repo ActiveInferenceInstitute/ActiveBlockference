@@ -14,7 +14,7 @@ Python code and are checked against it.
   prior `D`, and a numeric uniform policy prior `E` over 25 length-two policies.
 * `specs/gnn-pin.json` — the pin record (schema `gnn-importer-pin/v1`):
   upstream repository, tag `v6.0.0`, commit
-  `574a43ed25670d52e1e6c0a8418ab25cb2f47041`, recorded date, and SHA-256
+  `fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`, recorded date, and SHA-256
   digests of the parser files that validate the document.
 
 The document is generated from the implementation by
@@ -50,15 +50,15 @@ them in the gate.
 
 * [`gnn_bootstrap.py`](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/e9fc507386259a6d04f45ae0e1e5991d0b0cec28/gnn_bootstrap.py)
   must have SHA-256 `e04e9114c860a622f26ee8d323ac44b77c6484f5a29bdc7654fb298a9b58c3b2`.
-* [`v6.0.0-source-manifest.json`](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/e9fc507386259a6d04f45ae0e1e5991d0b0cec28/v6.0.0-source-manifest.json)
-  must have SHA-256 `2913aceadb5d3396b718cef1f4185bd9e0eff4fd85c141167a4ec3cfbc1e5d03`.
+* [`v6.0.0-source-manifest.json`](https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/56024aa2ba7a07864eb9c985df2d23dc1914392d/interop/v6.0.0-fe5f9cc0-source-manifest.json)
+  must have SHA-256 `1b11d90e06f1580e8a99b276fd5861ddb5b3c73d80bdd4352d2f3543ec5335b7`.
 
 From the download directory, run the same digest check as the workflow.
 
 ```bash
 sha256sum --check <<'SHA256SUMS'
 e04e9114c860a622f26ee8d323ac44b77c6484f5a29bdc7654fb298a9b58c3b2  gnn_bootstrap.py
-2913aceadb5d3396b718cef1f4185bd9e0eff4fd85c141167a4ec3cfbc1e5d03  v6.0.0-source-manifest.json
+1b11d90e06f1580e8a99b276fd5861ddb5b3c73d80bdd4352d2f3543ec5335b7  v6.0.0-source-manifest.json
 SHA256SUMS
 ```
 

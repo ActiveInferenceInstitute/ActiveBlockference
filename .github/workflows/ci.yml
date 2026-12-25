@@ -95,11 +95,11 @@ jobs:
           curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 \
             "$BASE/gnn_bootstrap.py" --output "$RESOURCES/gnn_bootstrap.py"
           curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 \
-            "$BASE/v6.0.0-source-manifest.json" --output "$RESOURCES/v6.0.0-source-manifest.json"
+            "https://raw.githubusercontent.com/ActiveInferenceInstitute/Generalized_Notation_Notation/56024aa2ba7a07864eb9c985df2d23dc1914392d/interop/v6.0.0-fe5f9cc0-source-manifest.json" --output "$RESOURCES/v6.0.0-source-manifest.json"
           (
             cd "$RESOURCES"
             echo "e04e9114c860a622f26ee8d323ac44b77c6484f5a29bdc7654fb298a9b58c3b2  gnn_bootstrap.py" | sha256sum --check --strict
-            echo "2913aceadb5d3396b718cef1f4185bd9e0eff4fd85c141167a4ec3cfbc1e5d03  v6.0.0-source-manifest.json" | sha256sum --check --strict
+            echo "1b11d90e06f1580e8a99b276fd5861ddb5b3c73d80bdd4352d2f3543ec5335b7  v6.0.0-source-manifest.json" | sha256sum --check --strict
           )
           echo "bootstrap=$RESOURCES/gnn_bootstrap.py" >> "$GITHUB_OUTPUT"
           echo "manifest=$RESOURCES/v6.0.0-source-manifest.json" >> "$GITHUB_OUTPUT"

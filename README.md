@@ -126,7 +126,7 @@ The grid-world generative model is declared in
 (GNN). The document is generated from the implementation and validated against
 the upstream parser pinned in [`specs/gnn-pin.json`](specs/gnn-pin.json)
 (schema `gnn-importer-pin/v1`, GNN v6.0.0, commit
-`574a43ed25670d52e1e6c0a8418ab25cb2f47041`): the estate's shared reader
+`fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`): the estate's shared reader
 owns pin/pointer validation inside a fully admitted external worker. The
 validator reads declared parameters back, builds the runtime model, and
 requires exact matrices and policy cardinalities. Source execution,

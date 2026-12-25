@@ -9,7 +9,7 @@
   "experiment_seed": 17,
   "experiment_timesteps": 6,
   "gate_entry_point": "scripts/release_check.py",
-  "gnn_commit": "574a43ed25670d52e1e6c0a8418ab25cb2f47041",
+  "gnn_commit": "fe5f9cc0d717e71e3855e0029843da4cc98ef3d4",
   "gnn_job_key": "gnn-conformance",
   "gnn_job_name": "gnn conformance (pinned)",
   "gnn_pin_path": "specs/gnn-pin.json",

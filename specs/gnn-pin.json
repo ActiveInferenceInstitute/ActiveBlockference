@@ -2,7 +2,7 @@
   "schema": "gnn-importer-pin/v1",
   "repository": "https://github.com/ActiveInferenceInstitute/Generalized_Notation_Notation",
   "tag": "v6.0.0",
-  "commit": "574a43ed25670d52e1e6c0a8418ab25cb2f47041",
+  "commit": "fe5f9cc0d717e71e3855e0029843da4cc98ef3d4",
   "recorded": "2026-12-06",
   "parser_files": {
     "src/gnn/__init__.py": "cb4235c063fa29d7c14416a85ce74d7e297e3bbbb09ee72226b07192fec909fd",
