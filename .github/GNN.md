@@ -4,7 +4,7 @@
 `.github/workflows/ci.yml`. It reads `specs/gnn-pin.json` (schema
 `gnn-importer-pin/v1`), which pins
 `ActiveInferenceInstitute/Generalized_Notation_Notation` at `v6.0.0`
-(`574a43ed25670d52e1e6c0a8418ab25cb2f47041`) and records SHA-256 digests for
+(`fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`) and records SHA-256 digests for
 the five parser files under `src/gnn/`.
 
 The job selects the canonical release gate with `--arm all` and a separate

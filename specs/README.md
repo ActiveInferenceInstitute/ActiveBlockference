@@ -3,7 +3,7 @@
 - [`gridworld_3x3.gnn.md`](gridworld_3x3.gnn.md) — the GNN declaration of the
   3x3 grid-world model, generated from the implementation.
 - [`gnn-pin.json`](gnn-pin.json) — the upstream repository, tag `v6.0.0`, commit
-  `574a43ed25670d52e1e6c0a8418ab25cb2f47041`, and the SHA-256 of each parser
+  `fe5f9cc0d717e71e3855e0029843da4cc98ef3d4`, and the SHA-256 of each parser
   file, under schema `gnn-importer-pin/v1`. The pin is read by the upstream
   `gnn.importers` reader, not by a local copy.
 
