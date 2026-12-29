@@ -3,7 +3,7 @@
 #   uv run blockference pipeline --config configs/example.yml
 
 name: gridworld_example
-seed: 42
+seed: 42               # non-negative integer, or null for fresh entropy
 engine: radcad          # one of: radcad (default, parallelisable), cadcad
 
 grid:
@@ -21,6 +21,5 @@ simulation:
   initial_states: [[0, 0], [2, 2]]
 
 output:
-  # When using --pipeline this is overridden to output/<name>/data/trajectory.csv.
   # Direct simulation output path; the pipeline writes its canonical trajectory separately.
   path: output/gridworld_example/data/trajectory.csv

@@ -7,6 +7,7 @@ fixtures. Real producer/bootstrap/runtime controls live in test_gnn_source_admis
 from __future__ import annotations
 
 import subprocess
+from collections.abc import Callable
 from pathlib import Path
 
 import pytest
@@ -28,25 +29,15 @@ def _pin(**overrides) -> dict:
     return pin
 
 
-def _git(cwd: Path, *args: str) -> str:
-    completed = subprocess.run(
-        ["git", "-C", str(cwd), "-c", "user.name=t", "-c", "user.email=t@example.invalid", *args],
-        capture_output=True,
-        text=True,
-        check=True,
-    )
-    return completed.stdout.strip()
-
-
 @pytest.fixture
-def checkout(tmp_path: Path) -> tuple[Path, str]:
+def checkout(tmp_path: Path, git: Callable[..., str]) -> tuple[Path, str]:
     repo = tmp_path / "gnn"
     repo.mkdir()
-    _git(repo, "init", "-q")
+    git(repo, "init", "-q")
     (repo / "f").write_text("x", encoding="utf-8")
-    _git(repo, "add", "f")
-    _git(repo, "commit", "-q", "-m", "c")
-    return repo, _git(repo, "rev-parse", "HEAD")
+    git(repo, "add", "f")
+    git(repo, "commit", "-q", "-m", "c")
+    return repo, git(repo, "rev-parse", "HEAD")
 
 
 def _stub_ls_remote(monkeypatch: pytest.MonkeyPatch, stdout: str, returncode: int = 0) -> list:
@@ -60,9 +51,9 @@ def _stub_ls_remote(monkeypatch: pytest.MonkeyPatch, stdout: str, returncode: in
     return calls
 
 
-def test_local_annotated_tag_resolves_to_the_peeled_commit(checkout) -> None:
+def test_local_annotated_tag_resolves_to_the_peeled_commit(checkout, git) -> None:
     repo, head = checkout
-    _git(repo, "tag", "-a", "-m", "annotated", "v9.9.9")
+    git(repo, "tag", "-a", "-m", "annotated", "v9.9.9")
     pin = _pin(commit=head)
     binding = vgs.tag_binding(repo, pin)
 
@@ -71,9 +62,9 @@ def test_local_annotated_tag_resolves_to_the_peeled_commit(checkout) -> None:
     assert vgs.tag_failures(binding, pin) == []
 
 
-def test_local_tag_pointing_elsewhere_is_a_named_failure(checkout) -> None:
+def test_local_tag_pointing_elsewhere_is_a_named_failure(checkout, git) -> None:
     repo, head = checkout
-    _git(repo, "tag", "v9.9.9")
+    git(repo, "tag", "v9.9.9")
     pin = _pin(commit=OTHER)
     failures = vgs.tag_failures(vgs.tag_binding(repo, pin), pin)
 
@@ -82,7 +73,7 @@ def test_local_tag_pointing_elsewhere_is_a_named_failure(checkout) -> None:
     assert head in failures[0] and OTHER in failures[0]
 
 
-def _stale_checkout(tmp_path: Path) -> tuple[Path, Path, str, str]:
+def _stale_checkout(tmp_path: Path, git: Callable[..., str]) -> tuple[Path, Path, str, str]:
     """Return a checkout whose local tag is stale against a local upstream.
 
     The upstream tag is moved to a new commit after the checkout cloned it, so
@@ -92,26 +83,26 @@ def _stale_checkout(tmp_path: Path) -> tuple[Path, Path, str, str]:
 
     work = tmp_path / "work"
     work.mkdir()
-    _git(work, "init", "-q")
+    git(work, "init", "-q")
     (work / "f").write_text("A", encoding="utf-8")
-    _git(work, "add", "f")
-    _git(work, "commit", "-q", "-m", "A")
-    pinned = _git(work, "rev-parse", "HEAD")
-    _git(work, "tag", "v9.9.9")
+    git(work, "add", "f")
+    git(work, "commit", "-q", "-m", "A")
+    pinned = git(work, "rev-parse", "HEAD")
+    git(work, "tag", "v9.9.9")
     upstream = tmp_path / "upstream.git"
-    subprocess.run(["git", "clone", "-q", "--bare", str(work), str(upstream)], check=True)
+    git(tmp_path, "clone", "-q", "--bare", str(work), str(upstream))
     checkout = tmp_path / "checkout"
-    subprocess.run(["git", "clone", "-q", str(upstream), str(checkout)], check=True)
+    git(tmp_path, "clone", "-q", str(upstream), str(checkout))
     (work / "f").write_text("B", encoding="utf-8")
-    _git(work, "commit", "-q", "-am", "B")
-    moved = _git(work, "rev-parse", "HEAD")
-    _git(work, "tag", "-f", "-a", "-m", "moved", "v9.9.9", moved)
-    _git(work, "push", "-q", "--force", str(upstream), "refs/tags/v9.9.9")
+    git(work, "commit", "-q", "-am", "B")
+    moved = git(work, "rev-parse", "HEAD")
+    git(work, "tag", "-f", "-a", "-m", "moved", "v9.9.9", moved)
+    git(work, "push", "-q", "--force", str(upstream), "refs/tags/v9.9.9")
     return checkout, upstream, pinned, moved
 
 
-def test_remote_is_consulted_when_the_local_tag_resolves(tmp_path: Path) -> None:
-    checkout, upstream, pinned, moved = _stale_checkout(tmp_path)
+def test_remote_is_consulted_when_the_local_tag_resolves(tmp_path: Path, git) -> None:
+    checkout, upstream, pinned, moved = _stale_checkout(tmp_path, git)
     pin = _pin(repository=str(upstream), commit=pinned)
     local = vgs.tag_binding(checkout, pin)
 
@@ -126,10 +117,10 @@ def test_remote_is_consulted_when_the_local_tag_resolves(tmp_path: Path) -> None
 
 
 def test_remote_that_cannot_answer_never_accepts_the_local_tag(
-    monkeypatch: pytest.MonkeyPatch, checkout
+    monkeypatch: pytest.MonkeyPatch, checkout, git
 ) -> None:
     repo, head = checkout
-    _git(repo, "tag", "v9.9.9")
+    git(repo, "tag", "v9.9.9")
     real_run = subprocess.run
 
     def run(command, **kwargs):

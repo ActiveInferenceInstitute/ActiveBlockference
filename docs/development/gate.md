@@ -58,6 +58,13 @@ release gate. The `slow` marker (declared in `pyproject.toml`) keeps notebook
 execution, real-pipeline integration, CLI smoke, and figure-byte checks out of
 the fast arm. They stay in `test-full`.
 
+The manuscript arm compares Git status before and after the build, including
+new, non-ignored files. It also checks that the figure registry names exactly
+the files committed under `docs/manuscript/figures/` at `HEAD`. A missing
+companion fails every run, even if a previous build left it on disk or it is
+staged for commit. Existing SVG and PNG figures receive structural checks
+because their rendered bytes depend on the host toolchain.
+
 ## GNN conformance
 
 The canonical pin is [`../specs/gnn-pin.json`](../../specs/gnn-pin.json) with schema
@@ -115,12 +122,10 @@ to `all`. Acquisition or digest failure stops the job before execution. Follow
 the [GNN resource instructions](../reference/gnn.md#shared-producer-admission)
 to prepare the same files for a local run.
 
-The workflow installs uv directly with
-`astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d` (`v10.4.0`,
-pinned by commit because setup-uv publishes no floating `v10` tag). It does not
-use the Institute composite action
-`ActiveInferenceInstitute/.github/.github/actions/setup-python-uv@7159e67315330aac8e414aebae0ad1e999a41448`;
-the workflow installs the locked environment directly.
+Both jobs install uv `0.13.13` directly with
+`astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951` (`v10.4.2`).
+Each job then installs its selected Python version and runs `uv sync --locked`
+with the development extra.
 
 ## Recording measurements
 

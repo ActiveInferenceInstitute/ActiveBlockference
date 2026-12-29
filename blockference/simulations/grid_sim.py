@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import contextlib
 import io
+import tempfile
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
@@ -14,6 +15,7 @@ import pandas as pd
 from blockference.actions import DEFAULT_AFFORDANCES
 from blockference.config import ExperimentConfig
 from blockference.gridference import ActiveGridference, make_grid
+from blockference.io import atomic_replace
 from blockference.utils.policy import p_actinf_dict
 
 __all__ = [
@@ -247,8 +249,16 @@ def run_experiment(cfg: ExperimentConfig) -> pd.DataFrame:
     frame = pd.concat(frames, ignore_index=True)
     if cfg.output.path:
         output = Path(cfg.output.path)
-        output.parent.mkdir(parents=True, exist_ok=True)
-        frame.to_csv(output, index=False)
+
+        def write_csv(target: Path) -> None:
+            # Pandas uses the full filename for TAR compression and archive member names.
+            # Keep that name private until the shared publisher can replace the destination.
+            with tempfile.TemporaryDirectory(dir=target.parent) as staging:
+                named = Path(staging) / output.name
+                frame.to_csv(named, index=False)
+                named.replace(target)
+
+        atomic_replace(output, write_csv)
     return frame
 
 
