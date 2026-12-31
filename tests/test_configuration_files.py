@@ -13,6 +13,23 @@ from blockference.config import (
 from blockference.pipeline import run_pipeline
 
 
+@pytest.mark.parametrize(("extension", "content"), [("yml", "seed: -1"), ("toml", "seed = -1")])
+def test_negative_seed_fails_before_output_setup(tmp_path, extension, content):
+    path = tmp_path / f"invalid.{extension}"
+    path.write_text(content, encoding="utf-8")
+    output = tmp_path / "uncreated-output"
+    with pytest.raises(ValueError, match="seed must be a non-negative integer"):
+        run_pipeline(path, output_root=output)
+    assert not output.exists()
+
+
+def test_seed_accepts_zero_and_null_but_rejects_boolean():
+    assert ExperimentConfig.from_dict({"seed": 0}).seed == 0
+    assert ExperimentConfig.from_dict({"seed": None}).seed is None
+    with pytest.raises(TypeError, match="seed"):
+        ExperimentConfig.from_dict({"seed": False})
+
+
 @pytest.mark.parametrize("extension", ["yml", "yaml"])
 @pytest.mark.parametrize("content", ["[]", "false", "0", "0.0", "''", "[1]", "plain text"])
 def test_nonmapping_yaml_roots_fail_before_any_output_tree(tmp_path, extension, content):

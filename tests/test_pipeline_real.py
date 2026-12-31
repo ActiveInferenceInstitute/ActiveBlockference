@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import json
+import tarfile
+import zipfile
+from pathlib import Path
 
 import pandas as pd
 import pytest
@@ -71,6 +74,63 @@ def test_radcad_and_cadcad_emit_same_schema_and_seeded_states():
     assert radcad.loc[radcad["run"] == 1, "env_states"].astype(str).tolist() == first_run[
         "env_states"
     ].astype(str).tolist()
+
+
+@pytest.mark.parametrize("filename", ["direct.csv", "direct.csv.tar.gz"])
+def test_interrupted_standalone_csv_preserves_previous_file(tmp_path, monkeypatch, filename):
+    output = tmp_path / filename
+    output.write_text("previous\n", encoding="utf-8")
+    cfg = config()
+    cfg.output.path = str(output)
+
+    def interrupt(frame, target, **kwargs):
+        Path(target).write_text("partial", encoding="utf-8")
+        raise OSError("interrupted CSV")
+
+    monkeypatch.setattr(pd.DataFrame, "to_csv", interrupt)
+    with pytest.raises(OSError, match="interrupted CSV"):
+        run_experiment(cfg)
+    assert output.read_text(encoding="utf-8") == "previous\n"
+    assert list(tmp_path.iterdir()) == [output]
+
+
+@pytest.mark.parametrize("suffix", [".gz", ".zip", ".tar", ".tar.gz", ".tar.bz2", ".tar.xz"])
+def test_standalone_output_retains_destination_compression(tmp_path, suffix):
+    output = tmp_path / "direct" / f"results.csv{suffix}"
+    cfg = config()
+    cfg.output.path = str(output)
+    frame = run_experiment(cfg)
+    assert list(output.parent.iterdir()) == [output]
+    assert pd.read_csv(output)["run"].tolist() == frame["run"].tolist()
+    if suffix == ".zip":
+        with zipfile.ZipFile(output) as archive:
+            assert archive.namelist() == ["results.csv"]
+    elif suffix.startswith(".tar"):
+        # Pandas versions differ on whether they strip compound suffixes from member names.
+        reference = tmp_path / output.name
+        frame.to_csv(reference, index=False)
+        mode = "r:" + suffix.removeprefix(".tar").lstrip(".")
+        with tarfile.open(output, mode) as actual, tarfile.open(reference, mode) as direct:
+            assert actual.getnames() == direct.getnames()
+
+
+def test_pipeline_never_publishes_a_raw_frame_before_persistence(tmp_path, monkeypatch):
+    paths = build_run_paths(tmp_path, "reused").ensure()
+    paths.trajectory_csv.write_text("previous\n", encoding="utf-8")
+    cfg = config()
+    direct = tmp_path / "direct.csv"
+    cfg.output.path = str(direct)
+
+    def interrupt(run_cfg, frame, paths):
+        assert run_cfg.output.path == str(paths.trajectory_csv)
+        raise RuntimeError("before persistence")
+
+    monkeypatch.setattr("blockference.pipeline.persist", interrupt)
+    with pytest.raises(RuntimeError, match="before persistence"):
+        run_pipeline(cfg, output_root=tmp_path, run_name="reused", reuse=True)
+    assert paths.trajectory_csv.read_text(encoding="utf-8") == "previous\n"
+    assert not direct.exists()
+    assert cfg.output.path == str(direct)
 
 
 def test_pipeline_writes_and_validates_complete_tree(tmp_path):

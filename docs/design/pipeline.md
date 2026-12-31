@@ -25,6 +25,8 @@ output:
   path: results/smoke.csv
 ```
 
+An explicit `seed` must be a non-negative integer or YAML `null`. The loader
+rejects negative seeds before creating the run directory.
 Unknown keys, unsafe names, invalid coordinates, unsupported actions, invalid
 engines, malformed paths, and an incorrectly sized or duplicate `initial_states`
 list are rejected. A multi-agent run (`n_agents > 1`) requires one distinct
@@ -35,6 +37,13 @@ with an explicit error before any simulation backend runs.
 File roots must be mappings. Empty/comment-only YAML and explicit YAML `null`
 retain the default-configuration contract; `false`, zero, an empty string, and
 lists are not treated as omitted configuration. They fail before output setup.
+
+Standalone simulations publish the frame atomically at `output.path` when
+configured. They stage the CSV under its requested filename so pandas preserves
+compression and ZIP or TAR member names. The pipeline disables direct output
+during simulation. Persistence publishes `data/trajectory.csv` atomically after
+binding agent references to their models and records that destination in
+`config.yml`.
 
 ## Required run tree
 

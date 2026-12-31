@@ -149,6 +149,8 @@ class ExperimentConfig:
             isinstance(self.seed, bool) or not isinstance(self.seed, int)
         ):
             raise TypeError("seed must be an integer or null")
+        if self.seed is not None and self.seed < 0:
+            raise ValueError("seed must be a non-negative integer or null")
         if not isinstance(self.grid, GridConfig):
             raise TypeError("grid must be a GridConfig")
         if not isinstance(self.simulation, SimulationConfig):

@@ -43,9 +43,9 @@ The baseline and current receipts are historical evidence. Timings include host 
 
 | Selection | Collected tests |
 | --- | --- |
-| full suite | 368 |
-| fast (`-m "not slow"`) | 351 |
-| slow (`-m slow`) | 17 |
+| full suite | 384 |
+| fast (`-m "not slow"`) | 358 |
+| slow (`-m slow`) | 26 |
 
 Recorded run: 97 passed, 0 skipped.
 

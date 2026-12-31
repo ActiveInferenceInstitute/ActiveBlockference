@@ -481,8 +481,9 @@ def run_pipeline(
             cfg.simulation.resolved_initial_states,
         )
 
+        # Only persistence can bind the trajectory to its serialized run/agent models.
+        df = simulate(replace(cfg, output=OutputConfig(path=None)))
         run_cfg = replace(cfg, output=OutputConfig(path=str(paths.trajectory_csv)))
-        df = simulate(run_cfg)
         summary, per_step, agents = persist(run_cfg, df, paths)
 
         # Visualisations after persistence so the run_log captures both phases.

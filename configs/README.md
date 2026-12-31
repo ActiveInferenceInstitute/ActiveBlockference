@@ -3,6 +3,8 @@
 YAML and TOML files are loaded by `blockference.config.load_experiment_config`.
 The accepted keys are `name`, `seed`, `engine`, `grid`, `simulation`, and
 `output`; each nested section also has a closed key set.
+Use a non-negative integer (including zero) for `seed` to reproduce a run.
+Omitting it or using YAML `null` selects fresh entropy.
 
 `grid.affordances` is an ordered subset of `UP`, `DOWN`, `LEFT`, `RIGHT`, and
 `STAY`; `grid.max_policies` is a positive enumeration safety limit.
