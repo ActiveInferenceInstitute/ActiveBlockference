@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use ActiveBlockference in your work, please cite it as below."
+title: "ActiveBlockference"
+type: software
+abstract: >-
+  Active Inference agents in cadCAD — discrete-state generative models for
+  grid-world, multi-agent, and graph environments.
+authors:
+  - name: "Active Inference Institute"
+version: "2026.12.16"
+license: MIT
+repository-code: "https://github.com/ActiveInferenceInstitute/ActiveBlockference"
