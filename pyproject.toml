@@ -112,4 +112,4 @@ check_untyped_defs = true
 
 [tool.uv]
 required-version = ">=0.13.7,<0.15"
-constraint-dependencies = ["pillow>=13.0.0", "tornado>=6.6"]
+constraint-dependencies = ["pillow>=13.1.0", "tornado>=6.6"]
